@@ -1,5 +1,6 @@
 # Publishes the password-protected site to GitHub Pages.
-# Saves the images (as WebP) and the showreel the site uses into the sealed media backup (media/), then
+# Saves the images (as WebP) and the showreel the site uses into the sealed media backup (media/, random-ID names), then
+# publishes them encrypted with the page password (sw.js decrypts them in the browser). It
 # runs on every update to main, and from Actions → "Publish site" → Run workflow (use it after changing SITE_PASSWORD).
 # After a successful deploy it records the publish (version, Dubai and UTC time, commit) in README.md.
 # Repository variable SITE_PUBLIC=true publishes without a password (use only if Wix is gone).

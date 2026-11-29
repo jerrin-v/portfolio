@@ -8,8 +8,8 @@ Everything needed to run and edit www.jerrindesign.com lives here, sealed with t
 | Part | What it is |
 |---|---|
 | `site.pack` | Every file of the live site (pages, CSS, JS, font, icons, SVG logos, sitemap, robots, Search Console file). |
-| `media/*.bin` | Every image the pages show (WebP, as served) and the 1080p showreel. Published with the site. Named like the Wix Media Manager (`media/names.json`: Wix file id → name). |
-| `media/backup/` | Retired media kept on purpose (Showreel 2025). Open with `node tools/site-lock.mjs unseal <file> <out>`. |
+| `media/*.bin` | Every image the pages show (WebP, as served) and the 1080p showreel. The file names are random IDs; the readable names (as in the Wix Media Manager) are sealed in `media/names.pack` and `media/index.pack`. On the locked GitHub site the images are encrypted too and only open after the password. |
+| `media/backup/` | Retired media kept on purpose (older showreels). Get them, with their names, with `media-export` (below). |
 | `source.pack` | Source to rebuild and edit the site: page sources, CSS, content, build and push tools, notes, ADX generator. |
 
 The workflow refreshes `media/` on every publish: new images are added, removed ones dropped.
@@ -32,6 +32,10 @@ Needs Node.js 20+ and a clone of this repository (`git clone https://github.com/
     npm install --no-save sharp@0.33.5
     export SITE_PACK_KEY="$(cat /path/to/site-pack-key.pem)"
     node tools/site-lock.mjs export ~/Desktop/portfolio-offline
+
+To save every backed-up image and video (including the retired ones in `media/backup/`) with its readable name:
+
+    node tools/site-lock.mjs media-export ~/Desktop/portfolio-media
 
 The folder holds the full unlocked site with all its WebP images and the showreel (open it through a local web server,
 e.g. `npx serve ~/Desktop/portfolio-offline`).

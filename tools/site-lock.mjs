@@ -14,6 +14,10 @@
 //   node tools/site-lock.mjs source <srcDir> <out.pack>        seal the source backup
 //   node tools/site-lock.mjs export <outDir>                   full offline copy: unlocked site with its WebP media (needs $SITE_PACK_KEY)
 //   node tools/site-lock.mjs unseal <media/x.bin> <outFile>    open one sealed media file, e.g. media/backup/* (needs $SITE_PACK_KEY)
+//   node tools/site-lock.mjs media-export <outDir>             every backed-up image and video with its readable name (needs $SITE_PACK_KEY)
+//   node tools/site-lock.mjs seal-names <names.json>           seal the Wix id -> Media Manager name list into media/names.pack
+// Media files have random-looking names; the readable names are sealed in media/names.pack and media/index.pack.
+// On the locked GitHub copy, images and the showreel are encrypted too and are decrypted in the browser after unlock (sw.js).
 // SITE_PUBLIC=true (repository variable) publishes without a password. Original uploads stay on Wix (only WebP is kept here).
 //
 // Page lock: gzip + AES-GCM-256, key from PBKDF2-SHA256 (600,000 rounds), one salt for the whole site so one
@@ -114,22 +118,59 @@ function imp(r){return crypto.subtle.importKey('raw',u8(r),'AES-GCM',true,['decr
 function stored(){var r=null;try{var l=JSON.parse(localStorage.getItem(K)||'null');if(l&&l.s===E[0]&&l.exp>Date.now())r=l.k;else if(l)localStorage.removeItem(K)}catch(e){}
  if(!r){try{var s=JSON.parse(sessionStorage.getItem(K)||'null');if(s&&s.s===E[0])r=s.k}catch(e){}}return r?imp(r):Promise.resolve(null)}
 function forget(){try{localStorage.removeItem(K)}catch(e){}try{sessionStorage.removeItem(K)}catch(e){}}
-function keep(k,rem){crypto.subtle.exportKey('raw',k).then(function(r){var v={k:b64(new Uint8Array(r)),s:E[0]};
+function keep(k,rem){return crypto.subtle.exportKey('raw',k).then(function(r){var v={k:b64(new Uint8Array(r)),s:E[0]};
  try{sessionStorage.setItem(K,JSON.stringify(v))}catch(e){}if(rem){v.exp=Date.now()+864e5;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}})}
-function show(k,h){window.JVLOCK={open:function(t){var m=/id="jv-enc"[^>]*>([^<]+)</.exec(t);if(!m)return Promise.resolve(t);var p=m[1].trim().split('.');return dec(k,p[1],p[2])}};
+var FB=false,MR=/m\\/[0-9a-f]{24}\\.(webp|mp4)/g,SWC=navigator.serviceWorker;
+function swOn(){if(!SWC)return Promise.resolve(false);if(SWC.controller){SWC.register('sw.js').catch(function(){});return Promise.resolve(true)}
+ return Promise.race([new Promise(function(res){setTimeout(function(){res(!!SWC.controller)},4000)}),
+  new Promise(function(res){SWC.addEventListener('controllerchange',function(){res(true)},{once:true})}),
+  SWC.register('sw.js').then(function(){return new Promise(function(){})},function(){return false})])}
+function blobs(k,h){var u={};(h.match(MR)||[]).forEach(function(x){u[x]=0});var l=Object.keys(u);if(!l.length)return Promise.resolve(h);
+ return Promise.all(l.map(function(x){return fetch(x).then(function(r){return r.arrayBuffer()}).then(function(b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12))})
+ .then(function(p){u[x]=URL.createObjectURL(new Blob([p],{type:/mp4$/.test(x)?'video/mp4':'image/webp'}))}).catch(function(){})}))
+ .then(function(){return h.replace(MR,function(x){return u[x]||x})})}
+function show(k,h){window.JVLOCK={open:function(t){var m=/id="jv-enc"[^>]*>([^<]+)</.exec(t);if(!m)return Promise.resolve(t);var p=m[1].trim().split('.');return dec(k,p[1],p[2]).then(function(x){return FB?blobs(k,x):x})}};
  document.open();document.write(h);document.close()}
+function open(k,h){return swOn().then(function(ok){if(ok)return crypto.subtle.exportKey('raw',k).then(function(r){if(SWC.controller)SWC.controller.postMessage({t:'key',k:b64(new Uint8Array(r)),s:E[0]});show(k,h)});
+ FB=true;return blobs(k,h).then(function(x){show(k,x)})})}
 var d=document.documentElement,f=document.getElementById('sg-f'),i=document.getElementById('sg-pw'),rm=document.getElementById('sg-rm'),b=f.querySelector('button[type=submit]'),er=document.getElementById('sg-err');
 function ready(){d.classList.add('sg-ok')}
 var ey=document.querySelector('.lk-eye');if(ey)ey.addEventListener('click',function(){var s=i.type==='password';i.type=s?'text':'password';ey.setAttribute('aria-pressed',s?'true':'false');ey.setAttribute('aria-label',s?'Hide password':'Show password');ey.innerHTML=s?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';i.focus()});
 if(!window.crypto||!crypto.subtle||!window.DecompressionStream){ready();er.textContent='This browser can\\'t open protected pages. Try a recent version of Chrome, Safari, Edge or Firefox.';b.disabled=true;return}
-stored().then(function(k){return k?dec(k,E[1],E[2]).then(function(h){show(k,h);return true}).catch(function(){forget();return false}):false}).then(function(ok){if(!ok){ready();i.focus()}});
+stored().then(function(k){return k?dec(k,E[1],E[2]).then(function(h){return open(k,h).then(function(){return true})}).catch(function(){forget();return false}):false}).then(function(ok){if(!ok){ready();i.focus()}});
 f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.trim();if(!v){er.textContent='Enter the password.';i.focus();return}
  b.disabled=true;b.textContent='Unlocking…';er.textContent='';
  crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveKey']).then(function(base){return crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(E[0]),iterations:${ITER},hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt'])})
- .then(function(k){return dec(k,E[1],E[2]).then(function(h){keep(k,rm.checked);show(k,h)})})
+ .then(function(k){return dec(k,E[1],E[2]).then(function(h){b.textContent='Opening…';return keep(k,rm.checked).then(function(){return open(k,h)})})})
  .catch(function(){b.disabled=false;b.textContent='Unlock';er.textContent='That password didn\\'t work. Check it and try again.';i.select()})});
 })();`;
 
+// 29 Nov 2026: images and the showreel on the locked GitHub copy are encrypted with the page key. sw.js (a service worker)
+// decrypts them in the browser; it asks the open page for the key, which the page keeps after the password is entered.
+// SW_KEY goes into every unlocked page so the service worker can still get the key after the page is replaced.
+const SW_KEY = String.raw`<script>(function(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||e.data.t!=='jv-key'||!e.ports[0])return;var r=null;[window.sessionStorage,window.localStorage].forEach(function(st){if(r)return;try{var v=JSON.parse(st.getItem('jv-site-key')||'null');if(v&&v.s==='SALT')r=v.k}catch(x){}});e.ports[0].postMessage({k:r,s:'SALT'})})})();</script>`;
+const SW = String.raw`// Decrypts the portfolio's images and video after the password is entered (key from the open page).
+var K=null,KS=null,C=new Map(),RX=/\/m\/[0-9a-f]{24}\.(webp|mp4)$/;
+self.addEventListener('install',function(){self.skipWaiting()});
+self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
+function u8(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function setKey(r,s){if(K&&KS===s)return K;KS=s;C.clear();K=crypto.subtle.importKey('raw',u8(r),'AES-GCM',false,['decrypt']);return K}
+self.addEventListener('message',function(e){var d=e.data;if(d&&d.t==='key'&&d.k)setKey(d.k,d.s)});
+function ask(id){return(id?self.clients.get(id):Promise.resolve(null)).then(function(c){return c?[c]:self.clients.matchAll({type:'window'})}).then(function(cs){return new Promise(function(res){var n=cs.length,done=false;if(!n)return res(null);var t=setTimeout(function(){if(!done){done=true;res(null)}},3000);
+ cs.forEach(function(c){var ch=new MessageChannel();ch.port1.onmessage=function(e){if(done)return;if(e.data&&e.data.k){done=true;clearTimeout(t);res(e.data)}else if(--n===0){done=true;clearTimeout(t);res(null)}};c.postMessage({t:'jv-key'},[ch.port2])})})})}
+function key(id,again){if(again){K=null;KS=null}if(K)return K;return ask(id).then(function(d){return d?setKey(d.k,d.s):null})}
+function dec(url,id,again){return Promise.resolve(key(id,again)).then(function(k){if(!k)throw new Error('no key');return fetch(url,{cache:again?'reload':'default'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer()}).then(function(b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12))})})
+ .catch(function(e){if(again)throw e;return dec(url,id,true)})}
+function load(url,id,keep){if(keep&&C.has(url))return C.get(url);var p=dec(url,id,false);if(keep){C.set(url,p);p.catch(function(){C.delete(url)});if(C.size>3)C.delete(C.keys().next().value)}return p}
+function resp(req,u,id){var mp4=/mp4$/.test(u.pathname),ty=mp4?'video/mp4':'image/webp';
+ return load(u.href,id,mp4).then(function(buf){var n=buf.byteLength,rg=req.headers.get('range'),m=rg&&/bytes=(\d*)-(\d*)/.exec(rg);
+  if(m&&(m[1]||m[2])){var s,en;if(m[1]){s=+m[1];en=m[2]?Math.min(+m[2],n-1):n-1}else{s=Math.max(0,n-(+m[2]));en=n-1}
+   if(s>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+   return new Response(buf.slice(s,en+1),{status:206,headers:{'Content-Type':ty,'Content-Range':'bytes '+s+'-'+en+'/'+n,'Content-Length':String(en-s+1),'Accept-Ranges':'bytes'}})}
+  return new Response(buf,{status:200,headers:{'Content-Type':ty,'Content-Length':String(n),'Accept-Ranges':'bytes'}})})
+ .catch(function(){return new Response('',{status:404})})}
+self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(u.origin!==location.origin||!RX.test(u.pathname))return;e.respondWith(resp(e.request,u,e.clientId||e.resultingClientId))});
+`;
 const pick = (h, re) => { const m = re.exec(h); return m ? m[0] : ""; };
 function gate(blob, plain, stamp = "") {
   // Same layout as the design-system password screen: the page's head (no SEO text), site header, gate, footer.
@@ -174,14 +215,62 @@ function mediaKey(priv) {
 }
 const extOf = (u) => { const m = /\.(webp|jpe?g|png|gif|avif|svg|mp4|webm)$/i.exec(u.split("?")[0]); return m ? m[1].toLowerCase().replace("jpeg", "jpg") : "bin"; };
 const idOf = (u) => nodeCrypto.createHash("sha1").update(u).digest("hex").slice(0, 20);
-// 8.0.87: media files are named like the Wix Media Manager (media/names.json: Wix file id -> display name), e.g.
-// "Eagle Pro - Login page ..." -> media/eagle-pro-login-page-....bin and m/eagle-pro-login-page-....webp.
-// A second use of the same Wix file with a different crop/size gets -share / -crop / -2 ... Files not in names.json keep the hash name.
-let NAMES = null;
+// Sealed JSON (same scheme as site.pack): anyone can write it with the public key, only SITE_PACK_KEY reads it.
+function sealJSON(file, obj) {
+  const key = nodeCrypto.randomBytes(32), iv = nodeCrypto.randomBytes(12), c = nodeCrypto.createCipheriv("aes-256-gcm", key, iv);
+  const ct = Buffer.concat([c.update(JSON.stringify(obj)), c.final(), c.getAuthTag()]);
+  const pub = fs.readFileSync(path.join(HERE, "site.pub.pem"), "utf8");
+  const wrapped = nodeCrypto.publicEncrypt({ key: pub, padding: nodeCrypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, key);
+  fs.writeFileSync(file, JSON.stringify({ v: 1, k: b64(wrapped), iv: b64(iv), ct: b64(ct) }));
+}
+function openJSON(file, priv) {
+  const p = JSON.parse(fs.readFileSync(file, "utf8"));
+  const key = nodeCrypto.privateDecrypt({ key: priv, padding: nodeCrypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, Buffer.from(p.k, "base64"));
+  const raw = Buffer.from(p.ct, "base64"), d = nodeCrypto.createDecipheriv("aes-256-gcm", key, Buffer.from(p.iv, "base64"));
+  d.setAuthTag(raw.subarray(raw.length - 16));
+  return JSON.parse(Buffer.concat([d.update(raw.subarray(0, raw.length - 16)), d.final()]).toString("utf8"));
+}
+// 29 Nov 2026: media files in the repo and on GitHub Pages have random-looking names (an HMAC of the readable name with the
+// media key), so the file names say nothing. The readable names are kept sealed: media/names.pack (Wix file id -> Media
+// Manager name, written from helpers/data/github-media-names.json with `seal-names`) and media/index.pack (file id ->
+// readable file name, kept up to date by every build). `export` and `media-export` give the files their readable names back.
+const NAMES_PACK = path.join(MEDIA_DIR, "names.pack"), INDEX_PACK = path.join(MEDIA_DIR, "index.pack"), BACKUP_DIR = path.join(MEDIA_DIR, "backup");
+const ridOf = (mkey, name) => nodeCrypto.createHmac("sha256", mkey).update(name).digest("hex").slice(0, 24);
+const isRid = (s) => /^[0-9a-f]{24}$/.test(s);
+function loadIndex(priv) { try { return openJSON(INDEX_PACK, priv); } catch { return { files: {}, backup: {} }; } }
+function saveIndex(priv, idx) {
+  const now = JSON.stringify(idx);
+  let old = ""; try { old = JSON.stringify(openJSON(INDEX_PACK, priv)); } catch {}
+  if (old !== now) { sealJSON(INDEX_PACK, idx); return true; }
+  return false;
+}
+// Retired media kept in media/backup/ get random names too (their readable names go into the index).
+function migrateBackup(mkey, idx) {
+  if (!fs.existsSync(BACKUP_DIR)) return 0;
+  let n = 0;
+  for (const f of fs.readdirSync(BACKUP_DIR)) {
+    if (!f.endsWith(".bin")) continue;
+    const base = f.slice(0, -4);
+    if (isRid(base)) continue;
+    const rid = ridOf(mkey, "backup/" + base);
+    fs.renameSync(path.join(BACKUP_DIR, f), path.join(BACKUP_DIR, rid + ".bin"));
+    idx.backup[rid] = base; n++;
+  }
+  return n;
+}
+const kindOf = (b) => b.toString("latin1", 4, 8) === "ftyp" ? "mp4" : b.toString("latin1", 0, 4) === "RIFF" ? "webp" : "bin";
+// Media file names follow the Wix Media Manager (Wix file id -> display name), e.g.
+// "Eagle Pro - Login page ..." -> eagle-pro-login-page-....webp (kept in the sealed index, used by export).
+// A second use of the same Wix file with a different crop/size gets -share / -crop / -2 ... Files without a name keep the hash name.
+let NAMES = null, PRIV = "";
 const slugify = (s) => s.replace(/\.(webp|jpe?g|png|gif|mp4)$/i, "").normalize("NFKD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/&/g, " and ").replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90).replace(/-+$/, "");
 function namePlan(urls) {
-  if (!NAMES) { try { NAMES = JSON.parse(fs.readFileSync(path.join(MEDIA_DIR, "names.json"), "utf8")); } catch { NAMES = {}; } }
+  if (!NAMES) {
+    NAMES = {};
+    if (PRIV && fs.existsSync(NAMES_PACK)) NAMES = openJSON(NAMES_PACK, PRIV);
+    else { try { NAMES = JSON.parse(fs.readFileSync(path.join(MEDIA_DIR, "names.json"), "utf8")); } catch {} }
+  }
   const plan = {}, used = new Set();
   for (const c of [...urls].sort()) {
     let m = /video\.wixstatic\.com\/video\/62522e_([0-9a-f]+)\//.exec(c), key = m && m[1];
@@ -217,18 +306,26 @@ async function toWebp(buf) {
   if (!sharpLib) sharpLib = (await import("sharp")).default;
   return sharpLib(buf, { animated: true }).webp({ quality: 90, effort: 5 }).toBuffer();
 }
-async function syncMedia(pages, priv, outDir) {
+// pageKey set (locked site): each file is published as m/<random id>.<ext>, encrypted with the page key, and the
+// browser decrypts it after the password is entered (sw.js). pageKey null (public site / export): plain files with
+// their readable names.
+async function syncMedia(pages, priv, outDir, pageKey = null) {
   const urls = new Set();
   for (const h of Object.values(pages)) for (const m of h.matchAll(WIX)) urls.add(m[0].replace(/[,.]+$/, ""));
-  const key = mediaKey(priv), map = {}, done = {};
-  let fetched = 0, kept = 0, failed = [], renamed = 0;
-  const plan = namePlan(new Set([...urls].map(canon)));
+  const key = mediaKey(priv), map = {}, done = {}, idx = loadIndex(priv);
+  idx.files = idx.files || {}; idx.backup = idx.backup || {};
+  let fetched = 0, kept = 0, failed = [], renamed = migrateBackup(key, idx);
+  const plan = namePlan(new Set([...urls].map(canon))), files = {};
   for (const u of urls) {
     const c = canon(u), vid = isVideo(c);
     if (done[c]) { map[u] = done[c]; continue; }
-    const id = plan[c], ext = vid ? "mp4" : "webp", store = path.join(MEDIA_DIR, id + ".bin"), rel = "m/" + id + "." + ext;
-    const legacy = path.join(MEDIA_DIR, idOf(c) + ".bin");   // backups made before 8.0.87 used the hash name
-    if (!fs.existsSync(store) && fs.existsSync(legacy)) { fs.renameSync(legacy, store); renamed++; }
+    const name = plan[c], ext = vid ? "mp4" : "webp", rid = ridOf(key, name), store = path.join(MEDIA_DIR, rid + ".bin");
+    const rel = "m/" + (pageKey ? rid : name) + "." + ext;
+    // backups made before 29 Nov 2026 used the readable name, before 8.0.87 the hash name
+    for (const old of [name, idOf(c)]) {
+      const p = path.join(MEDIA_DIR, old + ".bin");
+      if (!fs.existsSync(store) && fs.existsSync(p)) { fs.renameSync(p, store); renamed++; }
+    }
     let buf = null;
     if (fs.existsSync(store)) { buf = aesOpen(key, fs.readFileSync(store)); kept++; }
     else {
@@ -238,21 +335,49 @@ async function syncMedia(pages, priv, outDir) {
       if (buf && !vid) { try { buf = await toWebp(buf); } catch (e) { console.log("could not convert", c, e.message); buf = null; } }
       if (buf) { fs.writeFileSync(store, aesSeal(key, buf)); fetched++; } else failed.push(c);
     }
-    if (buf) { fs.mkdirSync(path.join(outDir, "m"), { recursive: true }); fs.writeFileSync(path.join(outDir, rel), buf); map[u] = done[c] = rel; }
+    if (buf) {
+      files[rid] = name + "." + ext;
+      fs.mkdirSync(path.join(outDir, "m"), { recursive: true });
+      let out = buf;
+      if (pageKey) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        out = Buffer.concat([Buffer.from(iv), Buffer.from(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, pageKey, buf))]);
+      }
+      fs.writeFileSync(path.join(outDir, rel), out); map[u] = done[c] = rel;
+    }
   }
   // drop backed-up files the site no longer uses, so the repo holds only current media
-  const live = new Set(Object.values(done).map((r) => path.basename(r).replace(/\.\w+$/, "") + ".bin"));
+  const keep = new Set(Object.keys(files).map((r) => r + ".bin"));
+  for (const x of failed) for (const n of [ridOf(key, plan[x]), plan[x], idOf(x)]) keep.add(n + ".bin");
   let removed = 0;
-  for (const f of fs.readdirSync(MEDIA_DIR)) if (f.endsWith(".bin") && !live.has(f) && !failed.some((x) => plan[x] + ".bin" === f || idOf(x) + ".bin" === f)) { fs.rmSync(path.join(MEDIA_DIR, f)); removed++; }
-  console.log("media:", Object.keys(done).length + failed.length, "files for", urls.size, "links,", kept, "from backup,", fetched, "downloaded,", renamed, "renamed,", removed, "unused removed,", failed.length, "unavailable");
+  for (const f of fs.readdirSync(MEDIA_DIR)) if (f.endsWith(".bin") && !keep.has(f)) { fs.rmSync(path.join(MEDIA_DIR, f)); removed++; }
+  idx.files = files;
+  const changed = saveIndex(priv, idx);
+  console.log("media:", Object.keys(done).length + failed.length, "files for", urls.size, "links,", kept, "from backup,", fetched, "downloaded,", renamed, "renamed,", removed, "unused removed,", failed.length, "unavailable" + (changed ? ", index updated" : ""));
   if (failed.length) console.log("still on Wix:\n" + failed.join("\n"));
   return map;
+}
+// media-export: every backed-up media file (current and retired) with its readable name.
+function mediaExport(priv, outDir) {
+  const key = mediaKey(priv), idx = loadIndex(priv);
+  let n = 0, unnamed = 0;
+  const put = (dir, f, name) => {
+    const buf = aesOpen(key, fs.readFileSync(path.join(dir, f)));
+    if (!name) { unnamed++; name = f.slice(0, -4); }
+    if (!/\.\w+$/.test(name)) name += "." + kindOf(buf);
+    const o = path.join(outDir, dir === BACKUP_DIR ? "backup" : "", name);
+    fs.mkdirSync(path.dirname(o), { recursive: true }); fs.writeFileSync(o, buf); n++;
+  };
+  for (const f of fs.readdirSync(MEDIA_DIR)) if (f.endsWith(".bin")) put(MEDIA_DIR, f, (idx.files || {})[f.slice(0, -4)]);
+  if (fs.existsSync(BACKUP_DIR)) for (const f of fs.readdirSync(BACKUP_DIR)) if (f.endsWith(".bin")) put(BACKUP_DIR, f, (idx.backup || {})[f.slice(0, -4)]);
+  console.log("exported", n, "media files to", outDir + (unnamed ? ` (${unnamed} without a name in the index)` : ""));
 }
 async function build(packFile, outDir) {
   const priv = process.env.SITE_PACK_KEY, pw = (process.env.SITE_PASSWORD || "").trim();
   const pub = /^(1|true|yes)$/i.test((process.env.SITE_PUBLIC || "").trim());
   if (!priv) throw new Error("Secret SITE_PACK_KEY is missing.");
   if (!pw && !pub) throw new Error("Secret SITE_PASSWORD is missing. Add it under Settings → Secrets and variables → Actions.");
+  PRIV = priv;
   const files = await unpack(packFile, priv);
   const ver = JSON.parse(fs.readFileSync(packFile, "utf8")).ver || "";
   const when = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
@@ -261,8 +386,11 @@ async function build(packFile, outDir) {
   fs.rmSync(outDir, { recursive: true, force: true });
   const pages = {};
   for (const [rel, data] of Object.entries(files)) if (rel.endsWith(".html") && !rel.includes("/")) pages[rel] = prepPage(Buffer.from(data, "base64").toString("utf8"));
-  const mmap = await syncMedia(pages, priv, outDir);
-  const local = (h) => h.replace(WIX, (u) => { const k = u.replace(/[,.]+$/, ""); return mmap[k] ? mmap[k] + u.slice(k.length) : u; });
+  const mmap = await syncMedia(pages, priv, outDir, pub ? null : key);
+  const swKey = pub ? "" : SW_KEY.replace("SALT", b64(salt));
+  const local = (h) => h.replace(WIX, (u) => { const k = u.replace(/[,.]+$/, ""); return mmap[k] ? mmap[k] + u.slice(k.length) : u; })
+    .replace(/<head>/, "<head>" + swKey);
+  if (!pub) fs.writeFileSync(path.join(outDir, "sw.js"), SW);
   let locked = 0;
   for (const [rel, data] of Object.entries(files)) {
     const out = path.join(outDir, rel);
@@ -287,19 +415,29 @@ const [mode, x, y, z] = process.argv.slice(2);
 if (mode === "pack") await pack(x, y, z);
 else if (mode === "source") await pack(x, y, "source");
 else if (mode === "build") await build(x, y);
-else if (mode === "medianames") { // medianames <plainDir> [--apply] — show (or apply) the readable media names; no key needed
-  const urls = new Set();
+else if (mode === "medianames") { // medianames <plainDir> — list the media the pages use and which are already backed up; needs SITE_PACK_KEY
+  if (!process.env.SITE_PACK_KEY) throw new Error("Set SITE_PACK_KEY to the private key first.");
+  PRIV = process.env.SITE_PACK_KEY;
+  const urls = new Set(), mkey = mediaKey(PRIV);
   for (const f of fs.readdirSync(x)) if (f.endsWith(".html")) for (const m of prepPage(fs.readFileSync(path.join(x, f), "utf8")).matchAll(WIX)) urls.add(canon(m[0].replace(/[,.]+$/, "")));
   const plan = namePlan(urls);
   let have = 0, missing = 0, unnamed = 0;
   for (const [c, n] of Object.entries(plan)) {
-    const legacy = path.join(MEDIA_DIR, idOf(c) + ".bin"), store = path.join(MEDIA_DIR, n + ".bin");
     if (n === idOf(c)) unnamed++;
-    if (fs.existsSync(store)) have++;
-    else if (fs.existsSync(legacy)) { have++; if (y === "--apply") fs.renameSync(legacy, store); }
+    if ([ridOf(mkey, n), n, idOf(c)].some((b) => fs.existsSync(path.join(MEDIA_DIR, b + ".bin")))) have++;
     else { missing++; console.log("new:", n); }
   }
   console.log(Object.keys(plan).length, "media,", have, "in backup,", missing, "to download,", unnamed, "without a name");
+}
+else if (mode === "seal-names") { // seal-names <names.json> — seal the Wix id -> Media Manager name list into media/names.pack (public key only)
+  const names = JSON.parse(fs.readFileSync(x, "utf8"));
+  fs.mkdirSync(MEDIA_DIR, { recursive: true });
+  sealJSON(NAMES_PACK, names);
+  console.log("sealed", Object.keys(names).length, "names to", path.relative(process.cwd(), NAMES_PACK));
+}
+else if (mode === "media-export") { // media-export <outDir> — every backed-up image and video with its readable name; needs SITE_PACK_KEY
+  if (!process.env.SITE_PACK_KEY) throw new Error("Set SITE_PACK_KEY to the private key first.");
+  mediaExport(process.env.SITE_PACK_KEY, x);
 }
 else if (mode === "export") { // export <outDir> — unlocked offline copy with its WebP media; needs SITE_PACK_KEY
   if (!process.env.SITE_PACK_KEY) throw new Error("Set SITE_PACK_KEY to the private key first.");
@@ -318,4 +456,4 @@ else if (mode === "unseal") { // unseal <media/x.bin> <outFile> — open one sea
   fs.writeFileSync(y, aesOpen(mediaKey(process.env.SITE_PACK_KEY), fs.readFileSync(x)));
   console.log("unsealed", x, "to", y);
 }
-else { console.log("usage: node tools/site-lock.mjs pack <plainDir> <out.pack> [ver] | source <srcDir> <out.pack> | build <site.pack> <outDir> | restore <x.pack> <outDir> | unseal <media/x.bin> <outFile>"); process.exit(1); }
+else { console.log("usage: node tools/site-lock.mjs pack <plainDir> <out.pack> [ver] | source <srcDir> <out.pack> | build <site.pack> <outDir> | restore <x.pack> <outDir> | unseal <media/x.bin> <outFile> | media-export <outDir> | seal-names <names.json> | medianames <plainDir>"); process.exit(1); }
