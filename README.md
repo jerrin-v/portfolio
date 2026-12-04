@@ -7,9 +7,9 @@ Website: **https://jerrin-v.github.io/portfolio/** (password protected) · main 
 <!-- publishes:start -->
 | Version | Published (Dubai time) | UTC | Commit | Run |
 |---|---|---|---|---|
+| 8.1.27 | Fri, 4 Dec 2026, 1:45:29 PM (Dubai) | 2026-12-04 09:45:29 UTC | [c7cdb39](https://github.com/jerrin-v/portfolio/commit/c7cdb3988c0c8066936426d9a858f6f6343e7474) | [#94](https://github.com/jerrin-v/portfolio/actions/runs/47309336584) |
 | 8.1.26 | Fri, 4 Dec 2026, 1:28:56 PM (Dubai) | 2026-12-04 09:28:56 UTC | [f1371c8](https://github.com/jerrin-v/portfolio/commit/f1371c86bb97bb4495726e1230ac776bb0ff2e51) | [#93](https://github.com/jerrin-v/portfolio/actions/runs/47306683103) |
 | 8.1.25 | Wed, 2 Dec 2026, 11:03:11 AM (Dubai) | 2026-12-02 07:03:11 UTC | [03e7911](https://github.com/jerrin-v/portfolio/commit/03e79111ddc508f653aa83ad2e2d5d8ed3538d44) | [#92](https://github.com/jerrin-v/portfolio/actions/runs/46829323508) |
-| 8.1.24 | Wed, 2 Dec 2026, 10:52:40 AM (Dubai) | 2026-12-02 06:52:40 UTC | [2c8c23a](https://github.com/jerrin-v/portfolio/commit/2c8c23a745a796a1b22effad93825021a676cfd2) | [#91](https://github.com/jerrin-v/portfolio/actions/runs/46827962028) |
 <!-- publishes:end -->
 
 Updated automatically after every successful publish.
