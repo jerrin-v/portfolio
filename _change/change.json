@@ -52,7 +52,7 @@
  "siteVersionLine": true,
  "sourceVersion": true,
  "bust": true,
- "readme": "9.1.28 (text sizes): on phones (640px and under) the script that sizes small text now gives 14px where it gave 13px (weight stays 500, as before). From 641px up: label text that was 13px (case-page fact labels, next-project small text) is 14px; X-Sim RV table cells 15px to 16px; large headings (.h-xl, phase headings, case intro and Writing headings) step in even sizes every 64px of width instead of scaling by part-pixels (never larger than before); Moai bubble text steps 14/16 and 18/20/22; pull quotes are 44px from 1200px; the X-Sim RV type sample steps 32/34/40/48 on phones. Checked on all 31 pages at 12 widths (360 to 1920): no odd or part-pixel font size in readable text, no sideways scroll. Phone pages are about 1.7% taller in total; tablet and desktop within 0.1%. Line heights, the five cover images and the v8 folder are not changed. Built files only.",
+ "readme": "9.1.28 (text sizes): on phones (640px and under) the script that sizes small text now gives 14px where it gave 13px (weight stays 500, as before). From 641px up: label text that was 13px (case-page fact labels, next-project small text) is 14px; X-Sim RV table cells 15px to 16px; large headings (.h-xl, phase headings, case intro and Writing headings) step in even sizes every 64px of width instead of scaling by part-pixels (never larger than before); Moai bubble text steps 14/16 and 18/20/22; pull quotes are 44px from 1200px; the X-Sim RV type sample steps 32/34/40/48 on phones. Checked on all 31 pages at 12 widths (360 to 1920): no odd or part-pixel font size in readable text, no sideways scroll. Phone pages are about 1.7% taller in total; tablet and desktop within 0.1%. Line heights, the five cover images and the v8 folder are not changed. Built files only. Password: SITE_PASSWORD was changed on purpose by Jerrin on 12 Dec 2026 (new repository); the three locked design system pages are locked with the new value from this version.",
  "check": {
   "pages": [
    "index.html",
@@ -68,5 +68,6 @@
     "selector": "header"
    }
   ]
- }
+ },
+ "passwordChange": true
 }
