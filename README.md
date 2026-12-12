@@ -1,6 +1,6 @@
 # Jerrin Varghese — Portfolio
 
-> **Repository history (12 Dec 2026).** This repository was started fresh at version 9.1.27 to keep it small. The full earlier history, the `backups/8.1.37` and `backups/9.0.22` folders and the `backup/8.1.37` and `backup/9.0.22` branches live in [`jerrin-v/portfolio-archive`](https://github.com/jerrin-v/portfolio-archive). Where this README mentions `backups/…` or a backup branch, look there.
+> **Repository history (12 Dec 2026).** This repository was started fresh at version 9.1.27 to keep it small. The full earlier history (364 commits), the `backups/8.1.37` and `backups/9.0.22` folders and the `backup/8.1.37` and `backup/9.0.22` branches are kept offline on Jerrin's Mac (Master Backup, 12 Dec 2026) and on his two external disks. The old `portfolio-archive` repository has been deleted.
 
 Website: **https://jerrin-v.github.io/portfolio/** (password protected) · main site: [www.jerrindesign.com](https://www.jerrindesign.com).
 
@@ -18,16 +18,18 @@ Updated automatically after every successful publish.
 
 ## Going back to an earlier version
 
-**9.0.22** (live 8–9 Dec 2026, the last 9.0 version before the 9.1 sequence) is kept in full, sealed, in
-[`backups/9.0.22/`](backups/9.0.22/README.md) and as the branch `backup/9.0.22` (commit 13a785e). The folder also
-holds `wix.pack`, the exact file set that was live on Wix (design-system pages locked). Ask Claude, with the word
-"push", to *"put 9.0.22 back on Wix and GitHub from backups/9.0.22"*; [backups/9.0.22/README.md](backups/9.0.22/README.md)
-has the steps.
+**Any version from 9.1.27 on** is in this repository's history: every publish commit holds the full sealed site
+(`site.pack`) and source. To go back, ask Claude, with the word "push", to *"put <version> back on Wix and GitHub"*.
+It is done as a new version (the number moves forward) whose files are checked byte for byte against the old one
+before they go live.
 
-**8.1.37** (live 5–7 Dec 2026, the design before the 9.0.1 redesign) is kept in full, sealed, in
-[`backups/8.1.37/`](backups/8.1.37/README.md), as the branch `backup/8.1.37` (commit 9a63fa4), and as the
-`/v8/` folder on the Wix site. [backups/8.1.37/README.md](backups/8.1.37/README.md) explains how to put it back on
-www.jerrindesign.com (one Wix call) and on GitHub, at any time.
+**9.0.22** (live 8–9 Dec 2026) and **8.1.37** (live 5–7 Dec 2026, the design before the 9.0.1 redesign) are no longer
+in this repository. Their sealed copies (`backups/9.0.22/`, `backups/8.1.37/` with the Wix revert script, and the
+`backup/…` branches) are in the full history kept offline on Jerrin's Mac:
+`~/Documents/Backup-Sector/Git-Hub-Files/Master-Backup/12-Dec-2026/Portfolio/Git-full-history/portfolio.git`.
+8.1.37 is also still on the Wix site as the `/v8/` folder, and an unlocked copy is in
+`~/Documents/Backup-Sector/Git-Hub-Files/Production-(Master)/Portfolio/Archive/8.1.37`.
+Putting either back means bringing those files from the Mac first; ask Claude.
 
 ## Full backup — works without Wix
 

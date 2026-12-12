@@ -78,7 +78,7 @@ async () => {
   for (const d of DEL) { const l = await F.list({ siteId: SITE, prefix: d, limit: 5 }); if ((l.files || []).some((x) => (x.path || x) === d)) still.push(d); }
   if (still.length) bad.push(...still.map((d) => "not deleted " + d));
   const v8b = await F.list({ siteId: SITE, prefix: "v8/", limit: 200 });
-  const body = { businessProfile: { siteDisplayName: "Portfolio " + VERSION }, fields: { paths: ["siteDisplayName"] } };
+  const body = { businessProfile: { siteDisplayName: "Jerrin Varghese" }, fields: { paths: ["siteDisplayName"] } };
   await wix.request({ scope: "site", siteId: SITE, method: "POST", url: "https://www.wixapis.com/site-properties/v4/properties/business-profile", body });
   const rb = await wix.request({ scope: "site", siteId: SITE, method: "GET", url: "https://www.wixapis.com/site-properties/v4/properties?fields.paths=siteDisplayName" });
   let trashed = false;
