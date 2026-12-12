@@ -1,0 +1,50 @@
+# Applies _change/change.json to the sealed site and source inside GitHub, then reseals them and starts "Publish site".
+# This lets a push happen from any device: the private key stays in the SITE_PACK_KEY secret and is never downloaded.
+# It also locks the design system pages with SITE_PASSWORD (checked against the live site unless "passwordChange")
+# and packs every file Wix needs into _deploy/bundle.png + manifest.json; tools/wix-push.js puts them on Wix.
+name: Apply change
+on:
+  push:
+    branches: [main]
+    paths: ["_change/change.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-change
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the page checker and the bundle packer
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet cryptography
+      - name: Apply the change, check it, reseal
+        env:
+          SITE_PACK_KEY: ${{ secrets.SITE_PACK_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node tools/apply-change.mjs _change/change.json
+      - name: Commit the new sealed files
+        run: |
+          git config user.name "jerrin-v"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          VER=$(node -p "require('./_change/last-result.json').version")
+          MSG=$(node -p "require('./_change/last-result.json').message")
+          git rm -q _change/change.json
+          git add -A site.pack source _change/last-result.json _deploy
+          git rm -q --cached --ignore-unmatch source.pack
+          git commit -m "Publish $VER: $MSG" -m "Applied by the Apply change workflow from _change/change.json."
+          git pull --rebase origin main
+          git push
+      - name: Start Publish site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main
