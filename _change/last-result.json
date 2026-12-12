@@ -1,195 +1,248 @@
 {
- "version": "9.1.30",
- "from": "9.1.29",
- "message": "Dark theme: 1px stroke on the showreel, the X-Sim RV and Ugov cover images",
- "appliedUtc": "2026-12-12T13:03:13.432Z",
+ "version": "9.1.31",
+ "from": "9.1.30",
+ "message": "SEO: AI files, alt text, hidden email, sitemap dates, image file names, In brief blocks, design-system links",
+ "appliedUtc": "2026-12-12T15:34:27.855Z",
  "notes": [
-  "append site:css/site-core.css",
+  "write site:about.html",
+  "write site:abus-quin.html",
+  "write site:ahoy.html",
+  "write site:alpha-ds.html",
+  "write site:archive.html",
+  "write site:axel.html",
+  "write site:brand-rally.html",
+  "write site:brand-salik.html",
+  "write site:brand-serene.html",
+  "write site:brand-techstart.html",
+  "write site:brand-x.html",
+  "write site:celebrate.html",
+  "write site:cidv.html",
+  "write site:concentrix-one.html",
+  "write site:delta-t.html",
+  "write site:eagle-pro.html",
+  "write site:gym-in.html",
+  "write site:hcds.html",
+  "write site:hoxton.html",
+  "write site:index.html",
+  "write site:ivy.html",
+  "write site:med-mart.html",
+  "write site:moai.html",
+  "write site:ox-ds.html",
+  "write site:ox-one.html",
+  "write site:sell-any-car.html",
+  "write site:tickit.html",
+  "write site:ugov.html",
+  "write site:work.html",
+  "write site:writing.html",
+  "write site:xsim-rv.html",
+  "replace site:404.html",
+  "replace site:ds-alpha.html",
+  "replace site:ds-hcds.html",
+  "replace site:oxds.html",
+  "append site:js/concept.js",
+  "write site:llms.txt",
+  "write site:llms-full.txt",
+  "write site:site-index.xml",
   "append source:v9/concept/js/concept.js",
   "version line in 35 pages",
   "live910.py VERSION",
   "v9/README.md",
-  "busted 13 pages; 5 assets"
+  "busted 35 pages; 5 assets"
  ],
  "changedSiteFiles": [
   {
    "path": "404.html",
-   "sha1": "4c7661d6067e72befbb4a9364cf929b7db110f9f",
+   "sha1": "30632e38cc9d36f96e48f44f98f4bd637cad3cf6",
    "lockedOnWix": false
   },
   {
    "path": "about.html",
-   "sha1": "de0f252723b9b24d2474531352bf833a40021f9e",
+   "sha1": "d961345fd324dd1c5ab3fb2275645341f77a8d04",
    "lockedOnWix": false
   },
   {
    "path": "abus-quin.html",
-   "sha1": "debde61531a23cb03a3f24e25aecf75de857dc4d",
+   "sha1": "5e90d139f409597761ea68e4983e2707876f35e8",
    "lockedOnWix": false
   },
   {
    "path": "ahoy.html",
-   "sha1": "94d9b01b4666bcee956564cd418e3f606676eeef",
+   "sha1": "5c6864db1a48c61b7626fc565fbad5859d0665c8",
    "lockedOnWix": false
   },
   {
    "path": "alpha-ds.html",
-   "sha1": "c12722392ba8dad6f1e86b073341320862ef20af",
+   "sha1": "d92769c4a0df508ac6ec828fc80c8a1cffbe6f57",
    "lockedOnWix": false
   },
   {
    "path": "archive.html",
-   "sha1": "d146ab616c14e8d79cf4950fe051af7bf8aaebd3",
+   "sha1": "5fb88d17958bcb8a64fde346bc7f8ac82145a454",
    "lockedOnWix": false
   },
   {
    "path": "axel.html",
-   "sha1": "4d6143571c13ccf7601f16e1d0a00dbc152712b3",
+   "sha1": "6edc6372374a9f042de970a80b1b161455dee8e8",
    "lockedOnWix": false
   },
   {
    "path": "brand-rally.html",
-   "sha1": "f754e6ccb85d0480f6bc34b648a9b36f40a63de0",
+   "sha1": "6ba3499a6f3d3fda6c756ca47dcabeefb137445a",
    "lockedOnWix": false
   },
   {
    "path": "brand-salik.html",
-   "sha1": "6b8451f0af0c0b30fc8aa309ae63e6c885a6c0cc",
+   "sha1": "4f6d3262844422c82de495cd115f400870d7c318",
    "lockedOnWix": false
   },
   {
    "path": "brand-serene.html",
-   "sha1": "82ae35ab1b300f0474a2c9bafd8899335f261323",
+   "sha1": "061a14184e95fd37f134159adb4cce6bcd6ea785",
    "lockedOnWix": false
   },
   {
    "path": "brand-techstart.html",
-   "sha1": "151d88cb0f2663b6f41225d6fd2a9c141b2b3125",
+   "sha1": "b9ee1b4c832849ae6641c82a1ed4706c7d0d9a5e",
    "lockedOnWix": false
   },
   {
    "path": "brand-x.html",
-   "sha1": "c2649461d7061872c182edb0f0d1f7cc3a5bd624",
+   "sha1": "32cbb0611c141d9372adffc6cecf3229830da69c",
    "lockedOnWix": false
   },
   {
    "path": "celebrate.html",
-   "sha1": "3d37cebd792426793e88bf3bb9ec52edd96f0c43",
+   "sha1": "6bb1a48659c54ab64851818ce40a629a65664587",
    "lockedOnWix": false
   },
   {
    "path": "cidv.html",
-   "sha1": "81459d5593d60265798a28fb61253b72ebdf35ec",
+   "sha1": "e202416dafcd078f7228183ade9f26ec633e3cce",
    "lockedOnWix": false
   },
   {
    "path": "concentrix-one.html",
-   "sha1": "e523fe8777a9a67cd7dfff78542c7e148c6fd340",
-   "lockedOnWix": false
-  },
-  {
-   "path": "css/site-core.css",
-   "sha1": "4d013670550228769bd5212fbe99793f70240aa7",
+   "sha1": "b8be0cbf62889f9dc402762b884b77084c523482",
    "lockedOnWix": false
   },
   {
    "path": "delta-t.html",
-   "sha1": "906c672aa569fec00415c4aadf65cf9db1a42068",
+   "sha1": "7d5587db026717fa2432c1203b789c1b7fbb77ba",
    "lockedOnWix": false
   },
   {
    "path": "ds-alpha.html",
-   "sha1": "f6c10ec4f2a2782d4e2fce4a4c4d1d6437e2bba7",
+   "sha1": "a43ec38b15d11d6ec175c25257acc42475f42722",
    "lockedOnWix": true
   },
   {
    "path": "ds-hcds.html",
-   "sha1": "6d698751e26c0bba19c31f332edbe774e1e1586c",
+   "sha1": "133fb4fcac276c31304037fa2107b8d648bc9048",
    "lockedOnWix": true
   },
   {
    "path": "eagle-pro.html",
-   "sha1": "37d4d6123c4c0181a0d83b56edd424578dcc2fde",
+   "sha1": "e4ff0a8179b3e28d8c1b95d4dadd3c2445e6f4a7",
    "lockedOnWix": false
   },
   {
    "path": "gym-in.html",
-   "sha1": "5b1313432f78194f0cfc9b3350270646a7530c01",
+   "sha1": "0975d7dd7280b7a1ac17eb51c2b2da6c2387456c",
    "lockedOnWix": false
   },
   {
    "path": "hcds.html",
-   "sha1": "38561b16092470087b01001b023465f2abf89f96",
+   "sha1": "707220c622bb19a8a9e2de380b18e6020f13bef8",
    "lockedOnWix": false
   },
   {
    "path": "hoxton.html",
-   "sha1": "0aff47b5ce6a970d78fcc2dedd7beb6c41d1100d",
+   "sha1": "9e5d9d330cb3410c402564f2acfd3dee2a4399b6",
    "lockedOnWix": false
   },
   {
    "path": "index.html",
-   "sha1": "247c5cfe947d38c6fd0e81186bc90ecaa072910c",
+   "sha1": "68485d0e4e09e961fd34f8eeff77979cb4aae2b7",
    "lockedOnWix": false
   },
   {
    "path": "ivy.html",
-   "sha1": "b01268f4514d4fe18931744a45dc5019bfd3cf8d",
+   "sha1": "bc8b0d3924cfc984ea0f3913c2c0b2e19c04f599",
+   "lockedOnWix": false
+  },
+  {
+   "path": "js/concept.js",
+   "sha1": "da0a91345d7fdfd9e6dae47d2c26e9ec5d231b49",
+   "lockedOnWix": false
+  },
+  {
+   "path": "llms-full.txt",
+   "sha1": "b21e556209a41b1c00c7dfa066d1d2256f617123",
+   "lockedOnWix": false
+  },
+  {
+   "path": "llms.txt",
+   "sha1": "39cc38e9dff86b9c38f8424da1718bcd65884823",
    "lockedOnWix": false
   },
   {
    "path": "med-mart.html",
-   "sha1": "d8fbdd5e11cb74520e7e8c61df8283c49cb14db8",
+   "sha1": "693e7be53261376735a4d2eaaced91a92fdffac8",
    "lockedOnWix": false
   },
   {
    "path": "moai.html",
-   "sha1": "5c5e3f6a0278111bf4dd0a2fe60714219f46940a",
+   "sha1": "9dbc9f84a6fb168d0444e7352d0f6c6ef5872985",
    "lockedOnWix": false
   },
   {
    "path": "ox-ds.html",
-   "sha1": "7892364dd627064fc1b0cd6955825197e63e0d09",
+   "sha1": "35796662f7233ea6ea02e3d194a5bc3eb78c2502",
    "lockedOnWix": false
   },
   {
    "path": "ox-one.html",
-   "sha1": "68b41cc5534396560a7c7b4fafa430f182eb7d53",
+   "sha1": "41e736f99d416fe0b317eaef471fe4eab69ff8b6",
    "lockedOnWix": false
   },
   {
    "path": "oxds.html",
-   "sha1": "6976eb80e3c74fd87409267cfb286aa622cbd9b7",
+   "sha1": "33b94e721f68d63040aa1d21cf59bc1a0601514e",
    "lockedOnWix": true
   },
   {
    "path": "sell-any-car.html",
-   "sha1": "04cd554022315fe2ac92bca076c8bcb5d82281a8",
+   "sha1": "dab98c75c5b21b5597b3215c6208a897e7433073",
+   "lockedOnWix": false
+  },
+  {
+   "path": "site-index.xml",
+   "sha1": "37d62bcb6ad9e974d1227be3b4ad63c7cdaacafb",
    "lockedOnWix": false
   },
   {
    "path": "tickit.html",
-   "sha1": "1ab5362660d65a087d1e1646d70cd56147ba74fb",
+   "sha1": "d8f3e894df8a712f4f5e28d9b514736fc2179c06",
    "lockedOnWix": false
   },
   {
    "path": "ugov.html",
-   "sha1": "bcde7708ecc996884df1354329730c1495035df3",
+   "sha1": "15a0336d5b787358e4c459e0fcf11d9c752228a4",
    "lockedOnWix": false
   },
   {
    "path": "work.html",
-   "sha1": "dc9b67fe652c789c4de0ee44f76610dbacadb193",
+   "sha1": "21b816637386d687933ef13fbb014493647e5e16",
    "lockedOnWix": false
   },
   {
    "path": "writing.html",
-   "sha1": "bef4ff6170d224032b8be10d3f8bf39bae43c633",
+   "sha1": "2f2de0e65e30e3610991bca063275b03b4d95bf2",
    "lockedOnWix": false
   },
   {
    "path": "xsim-rv.html",
-   "sha1": "4bfae20458abb37804ba0426b624e643a4cc3c69",
+   "sha1": "bb6fef2d754c5ab0f47af8ee5ad7ced228c83c71",
    "lockedOnWix": false
   }
  ],
@@ -201,87 +254,112 @@
   "written": 3,
   "kept": 2841,
   "removed": 3,
-  "bytesWritten": 204027
+  "bytesWritten": 204453
  },
  "passwordChange": false,
  "deletedSiteFiles": [],
  "deploy": {
   "png": "_deploy/bundle.png",
-  "zipSha256": "ba77dabf6c51470eccdb077fb630b388821ca279e7fa0c36bfa55dcf07aea67f",
-  "count": 37,
+  "zipSha256": "4ce168a6925f94fea584b187755eb0d580ab345367f02e9e204341502658b17b",
+  "count": 40,
   "files": {
-   "404.html": "d759989ea9032e561ee5047b753a20ba84b35b7e5db1c746a9f7835be249b5b3",
-   "about.html": "caa5190800d87b17a76c87c0908bd72612b46d14f79276afc01603c52ac9ca98",
-   "abus-quin.html": "240360ba7550114259ca323e52059a48a867d2636083087a4accaae0355ab3dd",
-   "ahoy.html": "ca5908b8f4c96ff7ca2a32a35fe3faba931daba79ecabfd78106e350964d0709",
-   "alpha-ds.html": "b35583be7de9547482215ff14728af7bbd7e15f6933bd1ff23723ccca22fab7a",
-   "archive.html": "68ce5f28caa3f57ee50d2a1201bcecca5fa59a7ef6ce8fe2a1399d536cade36c",
-   "axel.html": "cb78c8cacde5bf31826e32d8e1839fc102ada41fb87e0e4176a01138544c0f20",
-   "brand-rally.html": "fcae110efe0249ca5167b09bdb85848c7d1ea8e4ddc11b0237abf347ef8508e0",
-   "brand-salik.html": "16a5f01da60ca6de43dbb5c383bbd1e53d64d9eaf18d8b7c2c36094f311c8fd1",
-   "brand-serene.html": "c38877dd21f9bf2724b30a1c920c68e0ce21dfde227f350f12a7eb4e2c58ff9d",
-   "brand-techstart.html": "e7a7d4148bd6e87cacfefd8f41051593110fbe9da3577afda9c22f9c872b138d",
-   "brand-x.html": "d5290e28fdc14abaed5f8c701b92c3ed63c205c04a9e998a121046af7a5434fa",
-   "celebrate.html": "8ec4455d43832a3ab1e7bd5fadf5e601fdfeecb6dd5d2ad17a6cb98b04fff3f5",
-   "cidv.html": "c9c4d0d32cb5e92daa8b41fefbd4521d1dd87fdbc9dd81e3725fb19810824219",
-   "concentrix-one.html": "7a1daf71212551dcee652853d63a411a47e3d754ae5b578935a53cfd991b4a66",
-   "css/site-core.css": "7368b4c61dcc70df10220302970dce856598c9e6e8c49249d0149efb8ebafcc3",
-   "delta-t.html": "4149a60fc3aeb8759bcbd4a9c69a437aefb362d0df01f6796887f277ad271079",
-   "ds-alpha.html": "e85961c535e4e3675c6405c53617000cb5552239fc4df7d2ed03dc8258003cb1",
-   "ds-hcds.html": "48b3297efff1055f0c3b8ea5031f7db6d00b3ff2211c072d24433d263503cd4f",
-   "eagle-pro.html": "a86b1a212137eb617e4757cfad4c856bb83b2159411e09bc2dda1ea19732eba1",
-   "gym-in.html": "705097bdd34217ad5df2a7613fd38507597bf577f65e7316ee36d6235129f47d",
-   "hcds.html": "1ad3b61654b8c3379b89a8ba5ac4d4e63c091c45a75205d33473f48b8d26c4a8",
-   "hoxton.html": "2e1064a574c09362747bfab4e898ebf08c3e19f750431a40cb0d6e7b0280468d",
-   "index.html": "4744211346eff18b158b93f778fb99e9b3018fcb71705463a4b7fe4c9276b40d",
-   "ivy.html": "7d2fc0f737f9893c426213929475c2596b9ae998e2a513824010388e66b0cdc7",
-   "med-mart.html": "5ef132fde5fc195fb9ed24b8d01eb3c5bd11fb4831c5d9293afd9952b4f9dd7f",
-   "moai.html": "38c452c286aa6382f18dff4e818f673285ea38f5addfb313617c7fb9c103774c",
-   "ox-ds.html": "19b2b472cdf6345ba085dcb6b07bec24d783a6cc0de4671611bf3ac564b50bef",
-   "ox-one.html": "997b7092a56d034abca3e5bb8d2bc8ad5c10e059dcd305505136ebff0152408c",
-   "oxds-oxr.html": "7d0c5d58f701b4537524543b5601b819d3b3e60a1db363cbe4b7ff8b846ea024",
-   "oxds.html": "90c847604843a4668f699b21ddb9451b35c5ce18ec08eb2dcb66aa4312c845c3",
-   "sell-any-car.html": "d3c2dbb47447bc8327c634fd53659abad2e50ba0b469b5c425b94a02ea197e71",
-   "tickit.html": "7b5255680ec13e7aba02d67868a1f64dd1b8b11700fbaf41e3ddce28b1b5dcf9",
-   "ugov.html": "584e24de5d45fe336a5a5e3611f06f85cfb850cb9fe371a24c5df4f12c71d82c",
-   "work.html": "b4f854a47c62a7767aee76147cb873f840012aeac7dc0f5f5ff6a2143a6328d4",
-   "writing.html": "ee3335187ae068c9de660bbfb419361e9f69f11778018eb59903e062a954821c",
-   "xsim-rv.html": "19c0b349dca63c8934143d7a054b67fdc0559a70c066812a7d93a898bc714cad"
+   "404.html": "bba257aeb429dec67e2dc46a2b4899483d5460c24c76297da52a0e677291a644",
+   "about.html": "4a5ed95bc1c5179a79f2cce4f76ffa6ea8d0b8064c54019036fef480d5399586",
+   "abus-quin.html": "62102f493409bb219d85b2bbaa37882e836efd591945dcbb60ee10f12b5e4efb",
+   "ahoy.html": "ed160c7963e7fe699a1ad17f56c21e2430623027cad0158eee847b6c377d8ca4",
+   "alpha-ds.html": "d606e8473e51b515b4e7efc99e46d77b114d25d2a80ea556e1c12d3af5345338",
+   "archive.html": "3052bdf09ddb311fa68fff17b201662efa1db8005cf32d0f2da696fdd1a1e48a",
+   "axel.html": "3cbd0e5a43b6561cfa64bbf107c93769d4af95cc7416f99741ec4db66b3805bc",
+   "brand-rally.html": "58b7c789854ca3ade4a63eba71aef1e7cf016c0a2b3ed1500498b22f61ac986c",
+   "brand-salik.html": "73c05590c95b971f4a4af2f2d555e60fdcda83d5d01bcf93c70978a1a4a7292c",
+   "brand-serene.html": "2d24cbf739690ce8379ce124f1248e46a51a8af394220eda96331db8a225285b",
+   "brand-techstart.html": "cd8fa47a9e3879707da3564eb70aa706ea0ccde501e74363997cfe3ec2d63f28",
+   "brand-x.html": "6259a73a987e0344ca9362492ee4601d1e9bd265104889cc7bc3eb81b2ad8e44",
+   "celebrate.html": "5e6558cf6091259b684d517370c0189ec29748ef205099fc7caed3dc15d761a2",
+   "cidv.html": "a292021a31b0e59fe3ae8b97a7e76c3ea1fe513103d9008ff7b8b154260e7b55",
+   "concentrix-one.html": "17547e8f1d5993a9b0ecf6ce1be2839ab5828869b23bbd697c238e93498cb597",
+   "delta-t.html": "aeb11e0caf864ac859f0270aac5401953d754aad3e403e8780e9386336d3fd83",
+   "ds-alpha.html": "beba3e83ef867aa11d4162cd75d8a05bbf4eaec9050b7e51b0bd5a226e636b8b",
+   "ds-hcds.html": "79edc3e5bf11a9721ee91111cd7a8baa00ee0c0b777a55fd8991e6663998c112",
+   "eagle-pro.html": "3375562c3ceb2b8058c6291ec59df863787177b503e37730c50d616222d2e06d",
+   "gym-in.html": "4fa3f90d2cc0c310b5291fda4e7fef6948b1de103e0c5189a5dba76f7d36de0c",
+   "hcds.html": "545661369ce3d7957d56688b82f13379093009f98d3345af4aacb1077cb48079",
+   "hoxton.html": "20971b73978f21c3b73ccf86149662a2e961314498d7ed1069ad5902272017a8",
+   "index.html": "d75681d93d5c94059ba25e6f3e59ac544cffec6b06625c527d0c42584045b330",
+   "ivy.html": "62fbfc515c6830cbb2bef8304655a7af5d961cf4e67bbca17e84fa5f6ad81eb2",
+   "js/concept.js": "c7e182e5c140b66eae952f9f49723656c50d38f5aaa83ece8ddc26842c43a6dd",
+   "llms-full.txt": "9fdb171e238ba647748f93daeca873fb4ebfa2ecc9ce4549e91ebcb5e9b99e12",
+   "llms.txt": "51fde1ca39bcfac33bc747d52423694c834cea9310b0587b092411e6ee4833a4",
+   "med-mart.html": "44c57d4ce2dc26554ac2d0d4a739f771be03d1ffcc5da63b75ac59305b2ed915",
+   "moai.html": "51f7c23e95440ab7d0fca703f7543ac5aa0d20c5d08f3f62dc83ef64a0685381",
+   "ox-ds.html": "403dca765078ba8bc3929148491dc10d5239d171685f446b2f47b6df3d190d3b",
+   "ox-one.html": "5bceb722d52e87ae7f9a31f45889609b857bd432eb6a3091e608b1ce89f9450f",
+   "oxds-oxr.html": "8ad04d50a073f2ca7309d438dde24368d6c37ffb19a69c838286981c3aec9311",
+   "oxds.html": "ca74981184c33a91bf94f9073737806eb1a02722729915e42358addf0e641525",
+   "sell-any-car.html": "45cf2813921922711fd6dc0fd26560dc5c9b618d1267f88b39f92950f4faa81c",
+   "site-index.xml": "b17b75bc8b69e8ab3a359e72e91b3a18f45939c3173ad33a31c0599cbf792a56",
+   "tickit.html": "1d784f23db456821aaa68694339302c716de033fe38e210a298f2c34c65392fd",
+   "ugov.html": "59632d878ff0d204e7364f69457965284a59d7b4801bd3d6290de973b781409f",
+   "work.html": "e004d3dcdb50c4d58f1ec9ff435a81948c349e5a6717c7d14964c6f332def18a",
+   "writing.html": "9cb9ae6add85e1da4154603d162c9f75766d800820c3796fd143301e1b720fc5",
+   "xsim-rv.html": "a7340ee516b39102d9771285bb734b80d110d312a864a51c635f2c4d8710fc28"
   },
   "deletePaths": []
  },
  "check": [
   {
    "width": 390,
-   "page": "index.html",
-   "item": "reel",
+   "page": "ugov.html",
+   "item": "in brief",
    "count": 1,
    "values": [
-    "14px 440 635px"
+    "14px 440 576px"
    ]
   },
   {
    "width": 390,
-   "page": "ugov.html",
-   "item": "reel",
-   "count": 0,
-   "values": []
-  },
-  {
-   "width": 1440,
-   "page": "index.html",
-   "item": "reel",
+   "page": "alpha-ds.html",
+   "item": "in brief",
    "count": 1,
    "values": [
-    "16px 440 756px"
+    "14px 440 556px"
+   ]
+  },
+  {
+   "width": 768,
+   "page": "ugov.html",
+   "item": "in brief",
+   "count": 1,
+   "values": [
+    "16px 440 341px"
+   ]
+  },
+  {
+   "width": 768,
+   "page": "alpha-ds.html",
+   "item": "in brief",
+   "count": 1,
+   "values": [
+    "16px 440 341px"
    ]
   },
   {
    "width": 1440,
    "page": "ugov.html",
-   "item": "reel",
-   "count": 0,
-   "values": []
+   "item": "in brief",
+   "count": 1,
+   "values": [
+    "16px 440 176px"
+   ]
+  },
+  {
+   "width": 1440,
+   "page": "alpha-ds.html",
+   "item": "in brief",
+   "count": 1,
+   "values": [
+    "16px 440 176px"
+   ]
   }
  ]
 }
