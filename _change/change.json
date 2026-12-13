@@ -1,0 +1,39 @@
+{
+ "version": "9.1.33",
+ "from": "9.1.32",
+ "message": "One gap under the filter tabs: 32 / 32 / 48px to the first card or heading",
+ "edits": [
+  {
+   "pack": "site",
+   "path": "css/site-core.css",
+   "op": "append",
+   "text": "\n/* 9.1.33 one gap under the filter tabs (Home, Projects, Archive): 32 / 32 / 48px on phone / tablet / desktop (phone = the earlier Projects gap), measured to the top of the first card or to the top of the first heading's letters */\nmain .tabs[data-filter]:not(#\\#):not(#\\#){margin-bottom:32px!important}\n@media (min-width:1200px){main .tabs[data-filter]:not(#\\#):not(#\\#){margin-bottom:48px!important}}\nmain .tabs[data-filter]+.grid>.grp-h.first:not(#\\#):not(#\\#){padding-top:0!important;margin-top:calc(-.135*var(--gh,28px))!important;align-items:flex-start!important;row-gap:calc(12px + (40px - 1.05*var(--gh,28px))/2)!important}\nmain .tabs[data-filter]+.grid>.grp-h.first>.pill:not(#\\#):not(#\\#){margin-top:calc((1.05*var(--gh,28px) - 40px)/2)!important}\n@media (min-width:1200px){main .tabs[data-filter]+.grid>.grp-h.first:not(#\\#):not(#\\#){--gh:38px}}\n"
+  },
+  {
+   "pack": "source",
+   "path": "v9/concept/js/concept.js",
+   "op": "append",
+   "text": "\n/* 9.1.33: the built site-core.css has a \"one gap under the filter tabs\" block: on Home, Projects and Archive the visible gap from the tab row to the first card or to the letters of the first group heading is 32px on phone and tablet and 48px on desktop (>=1200px); the first heading loses its top padding, the View all pill stays centred on it. Built files only. */\n"
+  }
+ ],
+ "siteVersionLine": true,
+ "sourceVersion": true,
+ "bust": true,
+ "readme": "9.1.33 (tab spacing): on the Home, Projects and Archive pages the space under the filter tabs is now the same whatever comes first, a card or a group heading: 32px on phones and tablets, 48px on desktop, measured to the top of the card or the heading's letters. The View all buttons stay centred on their headings. Built files only.",
+ "check": {
+  "pages": [
+   "index.html",
+   "work.html"
+  ],
+  "widths": [
+   390,
+   1440
+  ],
+  "items": [
+   {
+    "label": "tabs",
+    "selector": ".tabs[data-filter]"
+   }
+  ]
+ }
+}
