@@ -1,7 +1,5 @@
 # Jerrin Varghese — Portfolio
 
-> **Repository history (12 Dec 2026).** This repository was started fresh at version 9.1.27 to keep it small. The full earlier history (364 commits), the `backups/8.1.37` and `backups/9.0.22` folders and the `backup/8.1.37` and `backup/9.0.22` branches are kept offline on Jerrin's Mac (Master Backup, 12 Dec 2026) and on his two external disks. The old `portfolio-archive` repository has been deleted.
-
 Website: **https://jerrin-v.github.io/portfolio/** (password protected) · main site: [www.jerrindesign.com](https://www.jerrindesign.com).
 
 ## Last 3 successful publishes
