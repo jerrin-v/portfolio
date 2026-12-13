@@ -1,0 +1,55 @@
+{
+ "version": "9.1.39",
+ "from": "9.1.38",
+ "message": "Repair the ABUS QUIN and Salik Card page endings broken in 9.1.38",
+ "edits": [
+  {
+   "pack": "site",
+   "path": "abus-quin.html",
+   "op": "replace",
+   "old": "<a class=\"next nx nx-ds dsc rv\" href=\"alpha-ds.html\"><div class=\"nx-t\"><small>Next project</small><b>Alpha Design System</b><span>v1.59.04 · since Apr 2025</span></div><div class=\"nx-m ds\"><div class=\"dsk\"><div class=\"\"><div aria-hidden=\"true\" class=\"ads-hx-dk\"> <div class=\"ads-hx-c ug\"><div class=\"tp\"><b>Ugov</b></div><div class=\"k\"><b>#0C2B25</b><span>forest-green</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">In review</span><span class=\"sw\"></span></div><div class=\"in\">Uganda</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Cancel</i><i class=\"p\">Submit</i></div></div> <div class=\"ads-hx-c ua\"><div class=\"tp\"><b>Ugov Authenticator</b></div><div class=\"k\">\n<b>#EAB308</b><span>amber</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">Verified</span><span class=\"sw\"></span></div><div class=\"in\">Authenticator</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Cancel</i><i class=\"p\">Approve</i></div></div> <div class=\"ads-hx-c ax\"><div class=\"tp\"><b>Alpha X</b></div><div class=\"k\"><b>#FC4A2E</b><span>brand-01</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">Approved</span><span class=\"sw\"></span></div><div class=\"in\">Alpha Design System</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Save draft</i><i class=\"p\">Submit</i></div></div> </div></div></div></div><span aria-hidden=\"true\" class=\"go\"><svg aria-hidden=\"true\" class=\"ic\" viewbox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg></span></a>\n</main> <footer class=\"cm-ftr\"><h2 class=\"sr-only\">Site links</h2>\n  <div class=\"cm-wrap\">\n    <div class=\"cm-ftr-g\">\n      <div><a class=\"cm-logo\" href=\"index.html\"><svg viewBox=\"0 0 5 5\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></svg><span>Jerrin Varghese</span></a><p>Principal UX/UI &amp; Design System Designer in Dubai.</p></div>\n      <div><h3>Projects</h3><ul><li><a href=\"projects.html#pro\">Main Projects</a></li><li><a href=\"projects.html#ds\">Design Systems</a></li><li><a href=\"projects.html#prod\">Personal Projects</a></li><li><a href=\"projects.html#branding\">Branding</a></li><li><a href=\"writing.html\">Articles</a></li><li><a href=\"archive.html\">Archive</a></li></ul></div>\n      <div><h3>About</h3><ul><li><a href=\"about.html\">About me</a></li><li><a href=\"https://drive.google.com/file/d/1-Xwj9O6a4o2n_Gdk1tym1J1pMkiQztMv/view?usp=drive_link\" target=\"_blank\" rel=\"noopener\">Résumé</a></li><li><a href=\"index.html#contact\" data-m=\"moc.kooltuo|roohcev.nirrej\">Email</a></li></ul></div>\n      <div><h3>Elsewhere</h3><ul><li><a href=\"https://www.linkedin.com/in/jerrin-varghese-79a971b8/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a></li><li><a href=\"https://www.behance.net/Jerrin\" target=\"_blank\" rel=\"noopener\">Behance</a></li><li><a href=\"https://www.artstation.com/xporter\" target=\"_blank\" rel=\"noopener\">ArtStation</a></li><li><a href=\"https://500px.com/p/jerrinvarghese?view=photos\" target=\"_blank\" rel=\"noopener\">500px</a>",
+   "new": "<a class=\"next nx nx-ds dsc rv\" href=\"alpha-ds.html\"><div class=\"nx-t\"><small>Next project</small><b>Alpha Design System</b><span>v1.59.04 · since Apr 2025</span></div><div class=\"nx-m ds\"><div class=\"dsk\"><div class=\"\"><div aria-hidden=\"true\" class=\"ads-hx-dk\"> <div class=\"ads-hx-c ug\"><div class=\"tp\"><b>Ugov</b></div><div class=\"k\"><b>#0C2B25</b><span>forest-green</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">In review</span><span class=\"sw\"></span></div><div class=\"in\">Uganda</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Cancel</i><i class=\"p\">Submit</i></div></div> <div class=\"ads-hx-c ua\"><div class=\"tp\"><b>Ugov Authenticator</b></div><div class=\"k\">\n<b>#EAB308</b><span>amber</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">Verified</span><span class=\"sw\"></span></div><div class=\"in\">Authenticator</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Cancel</i><i class=\"p\">Approve</i></div></div> <div class=\"ads-hx-c ax\"><div class=\"tp\"><b>Alpha X</b></div><div class=\"k\"><b>#FC4A2E</b><span>brand-01</span></div><div class=\"pb\"><i></i></div><div class=\"rw\"><span class=\"tg\">Approved</span><span class=\"sw\"></span></div><div class=\"in\">Alpha Design System</div><div class=\"gp\"><i class=\"on\">Web</i><i>Tablet</i><i>Mobile</i></div><div class=\"bt\"><i class=\"s\">Save draft</i><i class=\"p\">Submit</i></div></div> </div></div></div></div><span aria-hidden=\"true\" class=\"go\"><svg aria-hidden=\"true\" class=\"ic\" viewbox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg></span></a>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-salik.html",
+   "op": "replace",
+   "old": "<a class=\"next nx rv nx-photo\" href=\"ugov.html\"><div class=\"nx-m\"><img src=\"https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_2048,h_1536,q_90/pro-ugov.webp\" srcset=\"https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_640,h_480,q_90/pro-ugov.webp 640w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_1080,h_810,q_90/pro-ugov.webp 1080w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_1600,h_1200,q_90/pro-ugov.webp 1600w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_2048,h_1536,q_90/pro-ugov.webp 2048w\" sizes=\"100vw\" width=\"2048\" height=\"1536\" alt=\"Ugov national government super app on a laptop: One government. Every service.\" loading=\"lazy\" decoding=\"async\"></div><span class=\"nx-l\"><span class=\"nm\"><small>Next project</small><b>Ugov</b></span><span class=\"go\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></span></a>",
+   "new": "<a class=\"next nx rv nx-photo\" href=\"ugov.html\"><div class=\"nx-m\"><img src=\"https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_2048,h_1536,q_90/pro-ugov.webp\" srcset=\"https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_640,h_480,q_90/pro-ugov.webp 640w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_1080,h_810,q_90/pro-ugov.webp 1080w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_1600,h_1200,q_90/pro-ugov.webp 1600w, https://static.wixstatic.com/media/62522e_af8a129a68fb47c5a3529e99972521c5~mv2.png/v1/fit/w_2048,h_1536,q_90/pro-ugov.webp 2048w\" sizes=\"100vw\" width=\"2048\" height=\"1536\" alt=\"Ugov national government super app on a laptop: One government. Every service.\" loading=\"lazy\" decoding=\"async\"></div><span class=\"nx-l\"><span class=\"nm\"><small>Next project</small><b>Ugov</b></span><span class=\"go\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></span></a>\n</main> <footer class=\"cm-ftr\"><h2 class=\"sr-only\">Site links</h2>\n  <div class=\"cm-wrap\">\n    <div class=\"cm-ftr-g\">\n      <div><a class=\"cm-logo\" href=\"index.html\"><svg viewBox=\"0 0 5 5\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"/></svg><span>Jerrin Varghese</span></a><p>Principal UX/UI &amp; Design System Designer in Dubai.</p></div>\n      <div><h3>Projects</h3><ul><li><a href=\"projects.html#pro\">Main Projects</a></li><li><a href=\"projects.html#ds\">Design Systems</a></li><li><a href=\"projects.html#prod\">Personal Projects</a></li><li><a href=\"projects.html#branding\">Branding</a></li><li><a href=\"writing.html\">Articles</a></li><li><a href=\"archive.html\">Archive</a></li></ul></div>\n      <div><h3>About</h3><ul><li><a href=\"about.html\">About me</a></li><li><a href=\"https://drive.google.com/file/d/1-Xwj9O6a4o2n_Gdk1tym1J1pMkiQztMv/view?usp=drive_link\" target=\"_blank\" rel=\"noopener\">Résumé</a></li><li><a href=\"index.html#contact\" data-m=\"moc.kooltuo|roohcev.nirrej\">Email</a></li></ul></div>\n      <div><h3>Elsewhere</h3><ul><li><a href=\"https://www.linkedin.com/in/jerrin-varghese-79a971b8/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a></li><li><a href=\"https://www.behance.net/Jerrin\" target=\"_blank\" rel=\"noopener\">Behance</a></li><li><a href=\"https://www.artstation.com/xporter\" target=\"_blank\" rel=\"noopener\">ArtStation</a></li><li><a href=\"https://500px.com/p/jerrinvarghese?view=photos\" target=\"_blank\" rel=\"noopener\">500px</a>",
+   "count": 1
+  },
+  {
+   "pack": "source",
+   "path": "v9/concept/js/concept.js",
+   "op": "append",
+   "text": "\n/* 9.1.39: repairs 9.1.38. The Next tile swap took Salik Card's tile together with the start of its footer (on site-case pages the tile sits right before </main><footer class=\"cm-ftr\">), so ABUS QUIN got a second, unstyled footer and Salik Card lost its footer start. Both pages now match 9.1.37 apart from the Next tile. Lesson: cut a Next tile at its own closing </a> (after span.go), never at the last </a> before a section. */\n"
+  }
+ ],
+ "siteVersionLine": true,
+ "sourceVersion": true,
+ "bust": true,
+ "readme": "9.1.39 (fix): the bottom of the ABUS QUIN and Salik Card pages is back to normal (9.1.38 had broken their footer).",
+ "check": {
+  "pages": [
+   "abus-quin.html",
+   "brand-salik.html",
+   "hcds.html"
+  ],
+  "widths": [
+   390,
+   768,
+   1440
+  ],
+  "items": [
+   {
+    "label": "footer",
+    "selector": "footer"
+   },
+   {
+    "label": "next tile",
+    "selector": "a.next"
+   }
+  ]
+ }
+}
