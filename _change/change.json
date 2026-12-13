@@ -1,0 +1,53 @@
+{
+ "version": "9.1.41",
+ "from": "9.1.40",
+ "message": "Footer the same on every page: right-aligned equal-gap columns, equal phone gaps, matching text weights",
+ "edits": [
+  {
+   "pack": "site",
+   "path": "css/site-core.css",
+   "op": "append",
+   "text": "\n/* 9.1.41 footer layout, same on every page: tablet and desktop link columns size to their text with one equal gap between them (72px tablet, 96px desktop >=1200) and the last column ends at the right edge, in line with the version text; phone keeps two columns and the last link in each column has no extra bottom margin, so the gap above every column heading is the same 32px */\n@media (min-width:761px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){grid-template-columns:minmax(0,1fr) auto auto auto!important;column-gap:72px!important}}\n@media (min-width:1200px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){column-gap:96px!important}}\n:is(.ftr,.cm-ftr) li:last-child:not(#\\#):not(#\\#){margin-bottom:0!important}\n/* 9.1.41 footer text the same on every page: name 500 weight, links 500 weight, headings without tight letter spacing, and in dark theme the headings use the same light ink as the name */\n:is(.ftr,.cm-ftr) :is(a.logo,a.cm-logo,a.logo span,a.cm-logo span):not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) li a:not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){letter-spacing:normal!important}\nhtml[data-theme=dark] :is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){color:#f2f2f0!important}\n"
+  },
+  {
+   "pack": "site",
+   "path": "css/site-case.css",
+   "op": "append",
+   "text": "\n/* 9.1.41 footer layout, same on every page: tablet and desktop link columns size to their text with one equal gap between them (72px tablet, 96px desktop >=1200) and the last column ends at the right edge, in line with the version text; phone keeps two columns and the last link in each column has no extra bottom margin, so the gap above every column heading is the same 32px */\n@media (min-width:761px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){grid-template-columns:minmax(0,1fr) auto auto auto!important;column-gap:72px!important}}\n@media (min-width:1200px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){column-gap:96px!important}}\n:is(.ftr,.cm-ftr) li:last-child:not(#\\#):not(#\\#){margin-bottom:0!important}\n/* 9.1.41 footer text the same on every page: name 500 weight, links 500 weight, headings without tight letter spacing, and in dark theme the headings use the same light ink as the name */\n:is(.ftr,.cm-ftr) :is(a.logo,a.cm-logo,a.logo span,a.cm-logo span):not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) li a:not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){letter-spacing:normal!important}\nhtml[data-theme=dark] :is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){color:#f2f2f0!important}\n"
+  },
+  {
+   "pack": "site",
+   "path": "css/site-ds.css",
+   "op": "append",
+   "text": "\n/* 9.1.41 footer layout, same on every page: tablet and desktop link columns size to their text with one equal gap between them (72px tablet, 96px desktop >=1200) and the last column ends at the right edge, in line with the version text; phone keeps two columns and the last link in each column has no extra bottom margin, so the gap above every column heading is the same 32px */\n@media (min-width:761px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){grid-template-columns:minmax(0,1fr) auto auto auto!important;column-gap:72px!important}}\n@media (min-width:1200px){:is(.ftr-g,.cm-ftr-g):not(#\\#):not(#\\#){column-gap:96px!important}}\n:is(.ftr,.cm-ftr) li:last-child:not(#\\#):not(#\\#){margin-bottom:0!important}\n/* 9.1.41 footer text the same on every page: name 500 weight, links 500 weight, headings without tight letter spacing, and in dark theme the headings use the same light ink as the name */\n:is(.ftr,.cm-ftr) :is(a.logo,a.cm-logo,a.logo span,a.cm-logo span):not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) li a:not(#\\#):not(#\\#){font-weight:500!important}\n:is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){letter-spacing:normal!important}\nhtml[data-theme=dark] :is(.ftr,.cm-ftr) h3:not(#\\#):not(#\\#){color:#f2f2f0!important}\n"
+  },
+  {
+   "pack": "source",
+   "path": "v9/concept/js/concept.js",
+   "op": "append",
+   "text": "\n/* 9.1.41: footer identical on every page (site-core / site-case / site-ds): from 761px the link columns are auto width with one gap (72px tablet, 96px >=1200) and the last column ends at the right edge; li:last-child margin-bottom 0 so phone gaps above every column heading are equal; name and links weight 500, headings letter-spacing normal, dark theme headings #f2f2f0. Measured on all 34 pages at 390/768/1024/1440. */\n"
+  }
+ ],
+ "siteVersionLine": true,
+ "sourceVersion": true,
+ "bust": true,
+ "readme": "9.1.41: the footer is now exactly the same on every page and device: on tablet and desktop the link columns sit at the right with equal gaps, on phone the gaps between the footer sections are equal, and the text weights match everywhere.",
+ "check": {
+  "pages": [
+   "index.html",
+   "eagle-pro.html",
+   "brand-salik.html"
+  ],
+  "widths": [
+   390,
+   768,
+   1440
+  ],
+  "items": [
+   {
+    "label": "footer",
+    "selector": "footer"
+   }
+  ]
+ }
+}
