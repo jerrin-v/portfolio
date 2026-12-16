@@ -1,0 +1,108 @@
+/* Rules removed from css/site-core.css in 9.1.46 (audit clean-up, 16 Dec 2026).
+ Not loaded by the site. Kept so any rule can be restored. Each line shows the @media it sat in, if any.
+ Also removed (not listed): 49 declarations that a later rule with the same selector in the same @media already replaced, and the version-note comments (still in git history). */
+
+.c{text-align:center}
+.play{position:absolute;left:50%;bottom:clamp(16px,3vw,32px);transform:translateX(-50%)}
+.find{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.015em;margin-bottom:24px;min-height:1.3em}
+.find .ic{width:1em;height:1em;stroke-width:2}
+.rail{scroll-padding-inline:var(--pad);display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 4px}
+.rail figure{flex:none;width:min(78vw,520px);scroll-snap-align:start;background:var(--card);border-radius:var(--r-card);padding:16px;margin:0}
+.rail img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-img)}
+.rail figcaption{padding:14px 8px 4px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.rail figcaption span{color:var(--mute);font-weight:500;font-size:14px}
+.card.item{background:0 0;border-radius:0;overflow:visible}
+.brand-l .lk{display:grid;place-items:center;width:28px;height:28px;flex:none;color:#5a5a5a}
+.brand-m.ds+.brand-l{background:#fff}
+.brand-l .lk .ic{width:17px;height:17px}
+@media (max-width:640px){main .cs-hero .links{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px!important;margin-top:20px!important}}
+@media (max-width:640px){main .cs-hero .links a{display:inline-flex!important;align-items:center;gap:6px;min-height:40px;padding:0 16px!important;border-radius:999px;background:var(--chip,var(--cm-chip));color:var(--ink,var(--cm-ink))!important;font-size:14px!important;font-weight:500!important;text-decoration:none!important;line-height:1}}
+@media (max-width:640px){main .cs-hero .links a .u{text-decoration:none!important;background:0 0!important}}
+@media (max-width:640px){main .pill:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])),main .cm-pill:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])),main a.more-link:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])),main a.wa-more:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])),main .links>a:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])),main .ox-more:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(.u,span:not([class])){font-size:inherit!important}}
+@media (max-width:640px){.card.story{min-height:0;gap:32px}}
+.card.flat .card-m{align-items:flex-start;padding:24px 24px 0}
+.card.flat .card-m img{width:100%;height:auto;border-radius:var(--r-img) var(--r-img)0 0;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.28)}
+.card.story{padding:0;gap:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+.card.flat .card-m{aspect-ratio:4/3;flex:none;overflow:hidden}
+main .fs8 .stats>div:not(#\#){display:flex;flex-direction:column;justify-content:flex-start;padding:18px 18px 20px;border-radius:18px;background:var(--card);margin:0;min-width:0}
+main .fs8 .stats b:not(#\#){font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-.04em;min-width:0}
+main .fs8 .stats span:not(#\#){margin-top:10px;font-size:14px;line-height:1.35}
+@media (max-width:600px){main .fs8 dl.meta.tiles>div:last-child:nth-child(odd){grid-column:auto!important}}
+main .fs8 .stats>div:not(#\#):not(#\#){text-align:left;align-items:flex-start;justify-content:flex-start}
+main :is(article.ads-cd,figure.ads-gx,.ads-xp,section.ads-evo,.ads-ctl,.ads-op>div,.hc-cv,dl.hc-read,.hc-lab-s,.ox-card,.ox-kpis>div,.ox-bb-stage,.ox-spc-out,ul.ox-code,.ox-chart):not(#\#):not(#\#):not(#\#):not(#\#){background:var(--surface)!important;color:var(--ink)!important}
+:is(.ads-dd-list):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ads-gx-tip):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ads-toast):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ag-box i):not(#\#):not(#\#){box-shadow:none!important}
+:is(.card.flat .card-m img):not(#\#):not(#\#){box-shadow:none!important}
+:is(.hc-calp):not(#\#):not(#\#){box-shadow:none!important}
+:is(.hc-card):not(#\#):not(#\#){box-shadow:none!important}
+:is(.hc-menu-l):not(#\#):not(#\#){box-shadow:none!important}
+:is(.hc-scrim:not(#\#):not(#\#) .hc-dlg):not(#\#):not(#\#){box-shadow:none!important}
+:is(.hc-toast):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ox-cal):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ox-list):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ox-tst):not(#\#):not(#\#){box-shadow:none!important}
+:is(.oxr-u .oxr-u-panel):not(#\#):not(#\#){box-shadow:none!important}
+[style*="box-shadow"]:not([style*="inset"]):not(#\#):not(#\#){box-shadow:none!important}
+:is(.ag-cur):not(#\#):not(#\#){filter:none!important}
+main .ox-pg .ox-bench:not(#\#):not(#\#):not(#\#):not(#\#){background:transparent!important;border-color:transparent!important;padding-left:0!important;padding-right:0!important}
+@media (min-width:1200px){main :is(.ox-casc code):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:20px!important}}
+@media (min-width:1200px){main :is(.variants h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:28px!important}}
+@media (min-width:1200px){main :is(.ads-vars b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:28px!important}}
+@media (min-width:1200px){main :is(.ads-adx-tx h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:38px!important}}
+@media (min-width:1200px){main :is(.hc-ci h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:38px!important}}
+@media (min-width:1200px){main :is(.ox-arch h3 span):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:44px!important}}
+@media (min-width:1200px){main :is(.ads-wt b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:48px!important}}
+@media (min-width:1200px){main :is(.quote blockquote:not(.say)):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:72px!important}}
+@media (min-width:1200px){:is(main .figs b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:72px!important}}
+@media (min-width:1200px){main :is(.ox-say p):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:72px!important}}
+@media (min-width:1200px){main :is(.ads-aud-k b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:72px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.variants h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:24px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ads-vars b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:16px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ads-adx-tx h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:28px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.quote blockquote:not(.say)):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:38px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ox-say p):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:44px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ads-aud-k b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:48px!important}}
+@media (max-width:760px){main :is(.ads-adx-tx h3):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:28px!important}}
+@media (max-width:760px){main :is(.quote blockquote:not(.say)):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:32px!important}}
+@media (max-width:760px){main :is(.ox-say p):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:32px!important}}
+@media (max-width:760px){main :is(.ads-aud-k b):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){font-size:38px!important}}
+@media (min-width:1200px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:8px!important}}
+@media (min-width:1200px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-bottom:8px!important}}
+@media (min-width:1200px){main :is(.ox-lab):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:16px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:8px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-bottom:8px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(.ox-lab):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:16px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(figure.ads-dia):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:40px!important}}
+@media (min-width:761px) and (max-width:1199px){main :is(figure.ads-dia):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-bottom:40px!important}}
+@media (max-width:760px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:8px!important}}
+@media (max-width:760px){main :is(.ox-copied):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-bottom:8px!important}}
+@media (max-width:760px){main :is(.ox-lab):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:16px!important}}
+@media (min-width:761px){main :is(.ads-chain,.ads-gr,.ads-wt):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:12px!important}}
+@media (min-width:761px){main .ads-el:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:12px!important}}
+@media (min-width:1200px){main .ads-vars:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-top:48px!important}}
+@media (max-width:860px){main .hc-br .hc-idx:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){scrollbar-width:none!important;border:0!important;padding:0!important}}
+@media (max-width:860px){main .hc-br .hc-idx ol:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){gap:8px!important;padding:0!important;margin:0!important;align-items:center!important}}
+@media (max-width:860px){main .hc-idx li:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){display:inline-flex!important;align-items:center!important;height:36px!important;border:0!important;border-radius:999px!important;background:var(--sw-off)!important;color:var(--sw-off-t)!important;flex:none!important;overflow:hidden}}
+@media (max-width:860px){main .hc-idx li a:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){background:transparent!important;color:inherit!important;border:0!important;border-radius:999px!important;height:36px!important;min-height:0!important;padding:0 16px!important;font-size:14px!important;font-weight:600!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:8px!important;box-shadow:none!important}}
+@media (max-width:860px){main .hc-idx li:has(em) a:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){padding-right:6px!important;border-radius:999px 0 0 999px!important}}
+@media (max-width:860px){main .hc-idx li em:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){background:transparent!important;color:inherit!important;opacity:.6;border:0!important;border-radius:0!important;padding:0 16px 0 0!important;margin:0!important;height:auto!important;font-size:12px!important;font-weight:500!important;line-height:1!important;align-self:center!important}}
+@media (max-width:860px){main .hc-br .hc-idx:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:calc(50vw - 50%)!important;padding-right:calc(50vw - 50%)!important;scroll-padding-inline:calc(50vw - 50%);max-width:none!important;width:auto!important;overflow-x:auto!important}}
+@media (max-width:860px){main .hc-br .hc-idx ol:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){width:max-content!important}}
+@media (max-width:860px){main .hc-br .hc-idx ol:after:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){content:"";flex:none;width:1px}}
+@media (max-width:860px){main .hc-br .hc-idx:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){overflow-y:hidden!important;overscroll-behavior-x:contain}}
+@media (min-width:641px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:44px!important}}
+@media (min-width:768px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:48px!important}}
+@media (min-width:832px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:52px!important}}
+@media (min-width:896px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:56px!important}}
+@media (min-width:960px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:60px!important}}
+@media (min-width:1024px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:64px!important}}
+@media (min-width:1088px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:68px!important}}
+@media (min-width:1152px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:72px!important}}
+@media (min-width:1200px) and (max-width:1249px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) :is(main section.intro h1,.phead h1){font-size:76px!important}}
+@media (min-width:768px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) .bubbles .b:not(.lk,.lk *){font-size:14px!important}}
+@media (min-width:1600px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) .bubbles .b:not(.lk,.lk *){font-size:16px!important}}
+@media (min-width:641px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) .bubbles .lbl b:not(.lk,.lk *){font-size:18px!important}}
+@media (min-width:1250px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) .bubbles .lbl b:not(.lk,.lk *){font-size:20px!important}}
+@media (min-width:1376px){html:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) .bubbles .lbl b:not(.lk,.lk *){font-size:22px!important}}
