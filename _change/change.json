@@ -1,0 +1,558 @@
+{
+ "version": "9.1.48",
+ "from": "9.1.47",
+ "message": "One sub-text format under every page title: 38 words, Projects width and spacing; ABUS QUIN role wording",
+ "edits": [
+  {
+   "pack": "site",
+   "path": "css/site-core.css",
+   "op": "append",
+   "text": "\n/* 9.1.48 one sub-text block under every page title (Projects style): full width on phone, 680px from 641, 800px from 1025, 28px under the title, centred */\nhtml:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:100%!important;width:auto!important;margin-top:28px!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important}\n@media (min-width:641px){html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:min(100%,680px)!important}}\n@media (min-width:1025px){html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:min(100%,800px)!important}}\n\n/* 9.1.48 Home sub text follows the shared Projects width */\nmain .hero.home h1.h-xl+p.lead:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#){max-width:100%!important;width:auto!important;margin-top:28px!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important}\n@media (min-width:641px){main .hero.home h1.h-xl+p.lead:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#){max-width:min(100%,680px)!important}}\n@media (min-width:1025px){main .hero.home h1.h-xl+p.lead:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#){max-width:min(100%,800px)!important}}\n"
+  },
+  {
+   "pack": "site",
+   "path": "css/site-case.css",
+   "op": "append",
+   "text": "\n/* 9.1.48 one sub-text block under every page title (Projects style): full width on phone, 680px from 641, 800px from 1025, 28px under the title, centred */\nhtml:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:100%!important;width:auto!important;margin-top:28px!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important}\n@media (min-width:641px){html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:min(100%,680px)!important}}\n@media (min-width:1025px){html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.hero>.wrap>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.cs-hero>p.lead,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main section.intro>div>p.sum,html:not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#):not(#\\#) main .phead>h1+p{max-width:min(100%,800px)!important}}\n"
+  },
+  {
+   "pack": "site",
+   "path": "index.html",
+   "op": "replace",
+   "old": "I’m Jerrin, a Principal UX/UI &amp; Design System Designer in Dubai with 11+ years in GovTech, fintech and enterprise SaaS. I’ve been the founding designer at two companies, so I know how to set up design from zero and grow it with the team.</p>",
+   "new": "I’m Jerrin, a Principal UX/UI &amp; Design System Designer in Dubai with 11+ years across GovTech, fintech and enterprise SaaS. As the founding designer at two companies, I established design from zero and expanded it alongside the team.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "archive.html",
+   "op": "replace",
+   "old": "Older projects and earlier case studies, kept here for the full picture. My current work is on <a class=\"u\" href=\"projects.html\">Projects</a>.</p>",
+   "new": "Older projects and earlier case studies, kept here for the complete picture: an augmented reality game played by 1M+ people, an AI mood companion, hiring tasks and personal projects. My current work and design systems live on <a class=\"u\" href=\"projects.html\">Projects</a>.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "about.html",
+   "op": "replace",
+   "old": "I’m Jerrin, a Principal UX/UI &amp; Design System Designer based in Dubai. I’ve been doing this for 11+ years, mostly in GovTech, fintech and enterprise SaaS. I was the founding designer at Oxinus Holdings and at AlphaX, so I’ve set up design from scratch more than once.</p>",
+   "new": "I’m Jerrin, a Principal UX/UI &amp; Design System Designer based in Dubai, with 11+ years mostly in GovTech, fintech and enterprise SaaS. I was the founding designer at both Oxinus Holdings and AlphaX, establishing design from scratch twice.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "ugov.html",
+   "op": "replace",
+   "old": "Uganda’s national government super app: digital services, payments, permits and citizen services in one place. I lead its UX strategy and product design at AlphaX.</p>",
+   "new": "Uganda’s national government super app: digital services, payments, permits and citizen services, all in one place. As the founding designer at AlphaX, I lead its UX strategy and product design, and I also designed the Ugov Authenticator app.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "ox-one.html",
+   "op": "replace",
+   "old": "Government, fintech, tax and enterprise products at Oxinus Holdings. I was the founding designer, set up design from scratch and went on to lead a team of 4+ designers.</p>",
+   "new": "Government, fintech, tax and enterprise products at Oxinus Holdings in Abu Dhabi. I joined as the founding designer, established design from scratch, built the OX Design System twice and eventually led a UX team of 4+ designers there.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "concentrix-one.html",
+   "op": "replace",
+   "old": "An employee-engagement platform with 10,000+ active users in teams around the world. I designed it at Concentrix, and helped build the design system beside it.</p>",
+   "new": "An employee-engagement platform with 10,000+ active users in teams all around the world. I designed it at Concentrix as Assistant Manager, UX/UI Design, and also helped build HCDS, the shared design system for all of its enterprise apps.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "abus-quin.html",
+   "op": "replace",
+   "old": "A crash-detection system for bike helmets. I designed its mobile app and web admin portal at Quin.</p>",
+   "new": "A crash-detection system for bike helmets, with 5,000+ app downloads, now sold by ABUS. At Quin I worked alongside a senior designer on its mobile app and web admin portal, from Bluetooth helmet pairing to the ride-analytics dashboards.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "alpha-ds.html",
+   "op": "replace",
+   "old": "The design system I built and maintain for AlphaX. One set of components serves every product, theme, device and corner style.</p>",
+   "new": "The design system I built and maintain for AlphaX since April 2025. One component set and 521 variables serve every product, theme, device and corner style across Alpha X, Ugov and the Ugov Authenticator, in 96 different contexts.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "ox-ds.html",
+   "op": "replace",
+   "old": "The design system behind Oxinus Holdings’ OX-One apps: one grid, one type system, one component set and one token architecture for eight products, on web, tablet and mobile.</p>",
+   "new": "The design system behind Oxinus Holdings’ OX-One applications: one grid, one type system, one component library and one token architecture for eight products, on web, tablet and mobile, with light and dark themes for each one of them.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "hcds.html",
+   "op": "replace",
+   "old": "The Human Centered Design System, a Figma component library I co-built for Concentrix: two primary colours, Open Sans, an 8px grid and 32 documented components with their variants and states.</p>",
+   "new": "The Human Centered Design System, a Figma component library I co-built for Concentrix in 2021: two primary colours, Open Sans, an 8px grid and 32 documented components, each with its own variants and states, for desktop and mobile.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "xsim-rv.html",
+   "op": "replace",
+   "old": "Engineering simulation in the browser. Ask a design question, add a 3D model, set a few parameters and run, on your own computer, with results explained in plain language.</p>",
+   "new": "Engineering simulation in the browser. Ask an engineering question, upload a 3D model, adjust a few parameters and run any of seven simulations on your own computer, then read the results explained in plain language, not colour maps.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "eagle-pro.html",
+   "op": "replace",
+   "old": "A concept project: a dashboard where investment managers see the whole portfolio, then the detail of each company it funds.</p>",
+   "new": "A concept project: a dashboard where investment managers monitor the whole portfolio, then the details of each company it funds. Investor research, wireframes, a small brand, the final UI and usability tests, all done in about 30 hours.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "tickit.html",
+   "op": "replace",
+   "old": "A mobile app that lets employees start the day with every IT and non-IT ticket in one dashboard, then open, act on and discuss any ticket in a few taps.</p>",
+   "new": "A mobile application concept letting Concentrix employees begin each workday with every IT and non-IT ticket gathered in one dashboard, then open, update and discuss any ticket within a few taps. This hiring task secured my position there.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "hoxton.html",
+   "op": "replace",
+   "old": "One place for your tickets, and a way to find your platform when you arrive at a station you have never seen before.</p>",
+   "new": "Ticket Book, a hiring assignment for Hoxton: one place for every train ticket you book, plus a map and an augmented reality view guiding first-time travellers towards their platform at an unfamiliar station, designed in about 21 hours.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "cidv.html",
+   "op": "replace",
+   "old": "My method for Figma variables. One set of components follows every product, theme, device and shape style, without detaching or copying anything.</p>",
+   "new": "My method for Figma variables, letting one set of components follow every product, theme, device and shape style without being detached or copied. In the Alpha Design System, its 27 components now cover 96 contexts across three products.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "writing.html",
+   "op": "replace",
+   "old": "CIDV, the design-system method I built, plus a few short reads on UX and UI design from LinkedIn.</p>",
+   "new": "CIDV, the design-system method I built, is on this site. Below are fourteen reads from LinkedIn on UX design: feedback, emotions, focus, content, scenarios, white space and breaking the rules. Each opens on LinkedIn in a new tab.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-x.html",
+   "op": "replace",
+   "old": "An identity for thexlab: a pixel X built from nine square blocks, paired with a spaced-out wordmark and the line “Design reimagined”.</p>",
+   "new": "An identity for thexlab, my own brand: a pixel X built from nine square blocks, paired with a spaced-out wordmark and the tagline “Design reimagined”, in brand yellow on black, shown on building signage, folders, brochures and stickers.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-serene.html",
+   "op": "replace",
+   "old": "A brand identity for a handmade home decor studio: two S letters set back to back to draw a house.</p>",
+   "new": "A brand identity for Serene Studio, makers of handcrafted home decor: two S letters placed back to back to form a house on a shared construction grid, in warm, earthy colours, with candle, packaging and shopfront signage mockups.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-rally.html",
+   "op": "replace",
+   "old": "A logo for a bike store that reads as the letter R and as a cyclist on a ride, in the yellow of the Tour de France.</p>",
+   "new": "A logo for Rally Bike Store that reads simultaneously as the letter R and a cyclist riding, in the signature yellow of the Tour de France, constructed from circles and 45-degree guides, presented on storefront and showroom mockups.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-techstart.html",
+   "op": "replace",
+   "old": "A brand identity explored in two directions: a folded S in blue and navy, and a red hexagon drawn like a circuit.</p>",
+   "new": "A brand identity for Tech_Start, explored through two directions: a folded S in blue and navy, typeset in Futura Bold, and a red hexagon rendered like a circuit board, typeset in Geo. Each includes palettes, typography and mockups.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "brand-salik.html",
+   "op": "replace",
+   "old": "An entry to the Salik Tag Design Competition, “Erth Dubai Through Your Eyes”: Dubai’s heritage and its future, layered on a toll gate tag.</p>",
+   "new": "My entry for the Salik Tag Design Competition, “Erth Dubai Through Your Eyes”: Dubai’s heritage and future illustrated on a toll gate tag, from a camel caravan crossing desert dunes to today’s skyline beneath a rising morning sun.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "delta-t.html",
+   "op": "replace",
+   "old": "A location-based AR game that reached 1M+ players. I designed its mobile UX at Empower Labs, where I started my career.</p>",
+   "new": "A location-based augmented reality game that reached 1M+ players. I designed its mobile UX at Empower Labs, where my career started, from the first wireframes to the onboarding and AR screens the developers then built in Unity 3D.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "moai.html",
+   "op": "replace",
+   "old": "An AI mood companion for people at work. Moai helps employees notice how they feel, log it in four taps and reach a professional, without their employer ever seeing their data.</p>",
+   "new": "An AI-powered mood companion for people at work. Moai helps employees notice how they feel, log it in four taps and reach a professional, without their employer accessing their personal data. Parts of the application have since shipped.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "celebrate.html",
+   "op": "replace",
+   "old": "A hiring task for the Celebrate app: make it easier to go from sharing photos to buying a printed photo book.</p>",
+   "new": "A hiring assignment for the Celebrate app: make the journey from sharing photos to ordering printed photo books clearer, with a redesigned flow from the splash screen to payment and a “Create Photo Book” button within every album.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "axel.html",
+   "op": "replace",
+   "old": "A search interface for a database of thousands of films and TV series, designed in a two-hour task.</p>",
+   "new": "The Alpha Box, a design task for Axel Springer: a better tablet search experience for a database of thousands of films and TV series, from paper sketches to reusable components and a shared prototype, completed in two hours.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "ahoy.html",
+   "op": "replace",
+   "old": "A food-ordering concept where you can order from several restaurants and pay once.</p>",
+   "new": "A food-ordering app concept for AHOY in the UAE: order dishes from several different restaurants for a party, compare the combined cart against the number of guests, then pay once and receive one coordinated delivery to your door.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "med-mart.html",
+   "op": "replace",
+   "old": "A personal project: an online medicine store that’s easy to use at any age.</p>",
+   "new": "A personal project: an online medicine store that’s easy to use at any age, designed for a caregiver ordering for her parents and an older man ordering alone, with clearer navigation, complete medicine details and a shorter checkout.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "sell-any-car.html",
+   "op": "replace",
+   "old": "A UX design challenge: make it faster and easier for dealers and owners to list a car for sale.</p>",
+   "new": "A UX design challenge: make listing a car for sale faster and simpler for both dealerships and private owners, offering three straightforward ways to begin: by registration number, by brand and model, or by requesting a telephone callback.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "gym-in.html",
+   "op": "replace",
+   "old": "A design task set by ZeMoSo Technologies: design an admin interface for a gym in the UK.</p>",
+   "new": "A design assignment from ZeMoSo Technologies: an administration application for a gym in the United Kingdom to manage its sessions, members, trainers and payments, with a persona, a user flow, dark-theme screens and a brand of its own.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "ivy.html",
+   "op": "replace",
+   "old": "A design task for Ivy Comptech: let people bet without leaving the full-screen live stream in the bwin sports app.</p>",
+   "new": "A design assignment for Ivy Comptech: let football supporters place bets without leaving the full-screen live stream in the bwin sports app, with controls appearing after a single tap and a betting panel sliding across the live stream.</p>",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "abus-quin.html",
+   "op": "replace",
+   "old": "I designed the ABUS QUIN mobile app and web admin portal.",
+   "new": "I worked with a senior designer to design the ABUS QUIN mobile app and web admin portal.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "I’m Jerrin, a Principal UX/UI & Design System Designer in Dubai with 11+ years in GovTech, fintech and enterprise SaaS. I’ve been the founding designer at two companies, so I know how to set up design from zero and grow it with the team.",
+   "new": "I’m Jerrin, a Principal UX/UI & Design System Designer in Dubai with 11+ years across GovTech, fintech and enterprise SaaS. As the founding designer at two companies, I established design from zero and expanded it alongside the team.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "Older projects and earlier case studies, kept here for the full picture. My current work is on Projects.",
+   "new": "Older projects and earlier case studies, kept here for the complete picture: an augmented reality game played by 1M+ people, an AI mood companion, hiring tasks and personal projects. My current work and design systems live on Projects.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "I’m Jerrin, a Principal UX/UI & Design System Designer based in Dubai. I’ve been doing this for 11+ years, mostly in GovTech, fintech and enterprise SaaS. I was the founding designer at Oxinus Holdings and at AlphaX, so I’ve set up design from scratch more than once.",
+   "new": "I’m Jerrin, a Principal UX/UI & Design System Designer based in Dubai, with 11+ years mostly in GovTech, fintech and enterprise SaaS. I was the founding designer at both Oxinus Holdings and AlphaX, establishing design from scratch twice.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "Uganda’s national government super app: digital services, payments, permits and citizen services in one place. I lead its UX strategy and product design at AlphaX.",
+   "new": "Uganda’s national government super app: digital services, payments, permits and citizen services, all in one place. As the founding designer at AlphaX, I lead its UX strategy and product design, and I also designed the Ugov Authenticator app.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "Government, fintech, tax and enterprise products at Oxinus Holdings. I was the founding designer, set up design from scratch and went on to lead a team of 4+ designers.",
+   "new": "Government, fintech, tax and enterprise products at Oxinus Holdings in Abu Dhabi. I joined as the founding designer, established design from scratch, built the OX Design System twice and eventually led a UX team of 4+ designers there.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "An employee-engagement platform with 10,000+ active users in teams around the world. I designed it at Concentrix, and helped build the design system beside it.",
+   "new": "An employee-engagement platform with 10,000+ active users in teams all around the world. I designed it at Concentrix as Assistant Manager, UX/UI Design, and also helped build HCDS, the shared design system for all of its enterprise apps.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A crash-detection system for bike helmets. I designed its mobile app and web admin portal at Quin.",
+   "new": "A crash-detection system for bike helmets, with 5,000+ app downloads, now sold by ABUS. At Quin I worked alongside a senior designer on its mobile app and web admin portal, from Bluetooth helmet pairing to the ride-analytics dashboards.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "The design system I built and maintain for AlphaX. One set of components serves every product, theme, device and corner style.",
+   "new": "The design system I built and maintain for AlphaX since April 2025. One component set and 521 variables serve every product, theme, device and corner style across Alpha X, Ugov and the Ugov Authenticator, in 96 different contexts.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "The design system behind Oxinus Holdings’ OX-One apps: one grid, one type system, one component set and one token architecture for eight products, on web, tablet and mobile.",
+   "new": "The design system behind Oxinus Holdings’ OX-One applications: one grid, one type system, one component library and one token architecture for eight products, on web, tablet and mobile, with light and dark themes for each one of them.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "The Human Centered Design System, a Figma component library I co-built for Concentrix: two primary colours, Open Sans, an 8px grid and 32 documented components with their variants and states.",
+   "new": "The Human Centered Design System, a Figma component library I co-built for Concentrix in 2021: two primary colours, Open Sans, an 8px grid and 32 documented components, each with its own variants and states, for desktop and mobile.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "Engineering simulation in the browser. Ask a design question, add a 3D model, set a few parameters and run, on your own computer, with results explained in plain language.",
+   "new": "Engineering simulation in the browser. Ask an engineering question, upload a 3D model, adjust a few parameters and run any of seven simulations on your own computer, then read the results explained in plain language, not colour maps.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A concept project: a dashboard where investment managers see the whole portfolio, then the detail of each company it funds.",
+   "new": "A concept project: a dashboard where investment managers monitor the whole portfolio, then the details of each company it funds. Investor research, wireframes, a small brand, the final UI and usability tests, all done in about 30 hours.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A mobile app that lets employees start the day with every IT and non-IT ticket in one dashboard, then open, act on and discuss any ticket in a few taps.",
+   "new": "A mobile application concept letting Concentrix employees begin each workday with every IT and non-IT ticket gathered in one dashboard, then open, update and discuss any ticket within a few taps. This hiring task secured my position there.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "One place for your tickets, and a way to find your platform when you arrive at a station you have never seen before.",
+   "new": "Ticket Book, a hiring assignment for Hoxton: one place for every train ticket you book, plus a map and an augmented reality view guiding first-time travellers towards their platform at an unfamiliar station, designed in about 21 hours.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "My method for Figma variables. One set of components follows every product, theme, device and shape style, without detaching or copying anything.",
+   "new": "My method for Figma variables, letting one set of components follow every product, theme, device and shape style without being detached or copied. In the Alpha Design System, its 27 components now cover 96 contexts across three products.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "CIDV, the design-system method I built, plus a few short reads on UX and UI design from LinkedIn.",
+   "new": "CIDV, the design-system method I built, is on this site. Below are fourteen reads from LinkedIn on UX design: feedback, emotions, focus, content, scenarios, white space and breaking the rules. Each opens on LinkedIn in a new tab.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "An identity for thexlab: a pixel X built from nine square blocks, paired with a spaced-out wordmark and the line “Design reimagined”.",
+   "new": "An identity for thexlab, my own brand: a pixel X built from nine square blocks, paired with a spaced-out wordmark and the tagline “Design reimagined”, in brand yellow on black, shown on building signage, folders, brochures and stickers.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A brand identity for a handmade home decor studio: two S letters set back to back to draw a house.",
+   "new": "A brand identity for Serene Studio, makers of handcrafted home decor: two S letters placed back to back to form a house on a shared construction grid, in warm, earthy colours, with candle, packaging and shopfront signage mockups.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A logo for a bike store that reads as the letter R and as a cyclist on a ride, in the yellow of the Tour de France.",
+   "new": "A logo for Rally Bike Store that reads simultaneously as the letter R and a cyclist riding, in the signature yellow of the Tour de France, constructed from circles and 45-degree guides, presented on storefront and showroom mockups.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A brand identity explored in two directions: a folded S in blue and navy, and a red hexagon drawn like a circuit.",
+   "new": "A brand identity for Tech_Start, explored through two directions: a folded S in blue and navy, typeset in Futura Bold, and a red hexagon rendered like a circuit board, typeset in Geo. Each includes palettes, typography and mockups.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "An entry to the Salik Tag Design Competition, “Erth Dubai Through Your Eyes”: Dubai’s heritage and its future, layered on a toll gate tag.",
+   "new": "My entry for the Salik Tag Design Competition, “Erth Dubai Through Your Eyes”: Dubai’s heritage and future illustrated on a toll gate tag, from a camel caravan crossing desert dunes to today’s skyline beneath a rising morning sun.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A location-based AR game that reached 1M+ players. I designed its mobile UX at Empower Labs, where I started my career.",
+   "new": "A location-based augmented reality game that reached 1M+ players. I designed its mobile UX at Empower Labs, where my career started, from the first wireframes to the onboarding and AR screens the developers then built in Unity 3D.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "An AI mood companion for people at work. Moai helps employees notice how they feel, log it in four taps and reach a professional, without their employer ever seeing their data.",
+   "new": "An AI-powered mood companion for people at work. Moai helps employees notice how they feel, log it in four taps and reach a professional, without their employer accessing their personal data. Parts of the application have since shipped.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A hiring task for the Celebrate app: make it easier to go from sharing photos to buying a printed photo book.",
+   "new": "A hiring assignment for the Celebrate app: make the journey from sharing photos to ordering printed photo books clearer, with a redesigned flow from the splash screen to payment and a “Create Photo Book” button within every album.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A search interface for a database of thousands of films and TV series, designed in a two-hour task.",
+   "new": "The Alpha Box, a design task for Axel Springer: a better tablet search experience for a database of thousands of films and TV series, from paper sketches to reusable components and a shared prototype, completed in two hours.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A food-ordering concept where you can order from several restaurants and pay once.",
+   "new": "A food-ordering app concept for AHOY in the UAE: order dishes from several different restaurants for a party, compare the combined cart against the number of guests, then pay once and receive one coordinated delivery to your door.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A personal project: an online medicine store that’s easy to use at any age.",
+   "new": "A personal project: an online medicine store that’s easy to use at any age, designed for a caregiver ordering for her parents and an older man ordering alone, with clearer navigation, complete medicine details and a shorter checkout.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A UX design challenge: make it faster and easier for dealers and owners to list a car for sale.",
+   "new": "A UX design challenge: make listing a car for sale faster and simpler for both dealerships and private owners, offering three straightforward ways to begin: by registration number, by brand and model, or by requesting a telephone callback.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A design task set by ZeMoSo Technologies: design an admin interface for a gym in the UK.",
+   "new": "A design assignment from ZeMoSo Technologies: an administration application for a gym in the United Kingdom to manage its sessions, members, trainers and payments, with a persona, a user flow, dark-theme screens and a brand of its own.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "A design task for Ivy Comptech: let people bet without leaving the full-screen live stream in the bwin sports app.",
+   "new": "A design assignment for Ivy Comptech: let football supporters place bets without leaving the full-screen live stream in the bwin sports app, with controls appearing after a single tap and a betting panel sliding across the live stream.",
+   "count": 1
+  },
+  {
+   "pack": "site",
+   "path": "llms-full.txt",
+   "op": "replace",
+   "old": "I designed the ABUS QUIN mobile app and web admin portal.",
+   "new": "I worked with a senior designer to design the ABUS QUIN mobile app and web admin portal.",
+   "count": 1
+  },
+  {
+   "pack": "source",
+   "path": "v9/concept/js/concept.js",
+   "op": "append",
+   "text": "\n/* 9.1.48 (one sub-text format): the sub text under every page title is 38 words (~230-240 chars, same as the Projects intro), full width on phone, max 680px from 641, 800px from 1025, 28px under the title, centred (appended rules for hero p.lead, cs-hero p.lead, intro p.sum, .phead h1+p; Home lead given more specificity than its 840/756 rules). About keeps its card layout. All 30 page texts rewritten in the HTML and in llms-full.txt; ABUS QUIN \"My role\" now says he worked with a senior designer. Page generators lack these: add before any full rebuild. */\n"
+  }
+ ],
+ "siteVersionLine": true,
+ "sourceVersion": true,
+ "bust": true,
+ "readme": "9.1.48: the sub text under every page title now follows the Projects intro: 38 words (about 230-240 characters), full width on phone, 680px on tablet, 800px on desktop, 28px under the title, centred, so every page shows the same number of lines. All 30 page texts were rewritten (also in llms-full.txt). ABUS QUIN \"My role\" says he worked with a senior designer. About keeps its card layout.",
+ "check": {
+  "pages": [
+   "index.html",
+   "projects.html",
+   "writing.html",
+   "brand-x.html",
+   "abus-quin.html",
+   "ugov.html"
+  ],
+  "widths": [
+   390,
+   768,
+   1440
+  ],
+  "items": [
+   {
+    "label": "home sub text",
+    "selector": "main section.hero>.wrap>p.lead"
+   },
+   {
+    "label": "case sub text",
+    "selector": "main section.cs-hero>p.lead"
+   },
+   {
+    "label": "small case sub text",
+    "selector": "main section.intro>div>p.sum"
+   },
+   {
+    "label": "articles sub text",
+    "selector": "main .phead>h1+p"
+   }
+  ]
+ }
+}
