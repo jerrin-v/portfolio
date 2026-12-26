@@ -1,0 +1,82 @@
+/* GitHub copy, 9.x pages: the whole-site password screen in the same design as the 9.x design-system lock
+   (copied from the lock skin on the live Wix ds-alpha.html, 9.0.1–9.0.21), plus "Remember me" and the publish stamp. */
+:root{--g-bg:var(--cm-bg,var(--bg,#fff));--g-card:var(--cm-card,var(--card,#f4f4f4));--g-chip:var(--cm-chip,var(--chip,#ececec));--g-chiph:var(--cm-chiph,var(--chip-h,#e2e2e2));--g-line:var(--cm-line,var(--line,rgba(20,20,20,.1)));--g-mute:var(--cm-mute,var(--mute,var(--muted,#6b6b6b)));--g-ink:var(--cm-ink,var(--ink,#141414));--g-on:var(--cm-on,var(--on-ink,#fff));--g-f:var(--cm-f,var(--f,inherit));--g-pad:var(--cm-pad,var(--pad,24px))}
+.lk{min-height:calc(100svh - 72px);display:grid;place-items:center;padding:clamp(104px,14vh,160px) var(--g-pad,24px) clamp(56px,8vh,96px);font-family:var(--g-f,inherit)}
+.lk-in{width:100%;max-width:520px;box-sizing:border-box;background:var(--g-card);border-radius:28px;padding:clamp(28px,5vw,48px) clamp(20px,calc(5vw - 8px),40px);color:var(--g-ink)}
+.lk .lk-eb{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--g-chip);color:var(--g-ink);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;margin:0 0 16px}
+.lk h1{font-family:var(--g-f,inherit);font-size:clamp(36px,5vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:0 0 12px;color:var(--g-ink)}
+.lk .lk-p{font-size:16px;line-height:1.5;color:var(--g-mute);margin:0 0 28px;max-width:40ch}
+.lk form label[for]{display:block;font-size:14px;font-weight:500;color:var(--g-ink);margin:0 0 8px;letter-spacing:0;text-transform:none}
+.lk .lk-row{display:flex;gap:8px;align-items:stretch}
+.lk .lk-pw{position:relative;flex:1;min-width:0;display:block}
+.lk .lk-pw input{width:100%;height:52px;box-sizing:border-box;border:1px solid var(--g-line);border-radius:999px;background:var(--g-bg);color:var(--g-ink);padding:0 52px 0 20px;font:inherit;font-size:18px;letter-spacing:.12em;outline:none;box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.lk .lk-pw input:focus-visible{border-color:var(--g-ink);box-shadow:0 0 0 3px var(--g-chip)}
+.lk .lk-eye{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--g-mute);display:grid;place-items:center;cursor:pointer;padding:0}
+.lk .lk-eye:hover{background:var(--g-chip);color:var(--g-ink)}
+.lk .lk-row button[type=submit]{height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--g-ink);color:var(--g-on);font:inherit;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.lk .lk-row button[type=submit]:hover{opacity:.88}
+.lk .lk-row button[type=submit]:disabled{opacity:.5;cursor:default}
+.lk .lk-err{min-height:20px;margin:10px 0 0 4px;font-size:14px;color:#d93025}
+[data-theme=dark] .lk .lk-err{color:#ff7a6e}
+.lk .lk-note{margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--g-line);font-size:14px;line-height:1.5;color:var(--g-mute)}
+.lk .lk-note a{color:var(--g-ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:480px){.lk .lk-row{flex-direction:column}.lk .lk-row button[type=submit]{width:100%}}
+@media (max-width:640px){
+  body:has(main.lk) footer{display:none!important}
+  .lk{min-height:calc(100svh - 70px)!important;box-sizing:border-box;padding:16px var(--g-pad,16px)!important}
+  .lk-in{padding:28px 20px!important}
+  .lk h1{font-size:34px}
+  .lk .lk-p{margin-bottom:20px}
+  .lk .lk-note{margin-top:16px;padding-top:16px}
+}
+html:has(main.lk),body:has(main.lk){overflow:hidden!important;height:100%}
+body:has(main.lk) footer{display:none!important}
+main.lk{position:fixed!important;inset:0!important;z-index:50!important;min-height:0!important;margin:0!important;display:grid!important;place-items:center!important;padding:88px 16px 24px!important;overflow-y:auto;box-sizing:border-box}
+main.lk .lk-in{box-shadow:0 30px 80px rgba(0,0,0,.28);background:var(--g-bg)!important;animation:lkIn .28s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark] main.lk .lk-in{background:var(--g-card)!important}
+body:has(main.lk) :is(.hdr,.cm-hdr){z-index:60}
+@keyframes lkIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main.lk .lk-in{animation:none}}
+@media (max-width:640px){main.lk{padding:80px 12px 16px!important}}
+main.lk .lk-row{flex-wrap:wrap}
+main.lk .lk-pw{flex:1 1 100%!important}
+main.lk .lk-row>.lk-x,main.lk .lk-row>button[type=submit]{flex:1 1 0!important;width:auto!important;height:52px;border-radius:999px;font:inherit;font-size:16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+main.lk .lk-x{background:var(--g-chip);color:var(--g-ink)}
+main.lk .lk-x:hover{background:var(--g-chiph)}
+@media (max-width:480px){main.lk .lk-row{flex-direction:row!important}}
+main.lk .lk-row>.lk-x,main.lk .lk-row>button[type=submit]{min-width:0!important;padding:0 16px!important}
+main.lk .lk-eb{background:#f2ce00!important;color:#141414!important}
+main.lk .lk-in{padding-top:52px!important}
+@media (max-width:640px){main.lk .lk-in{padding-top:32px!important}}
+main.lk .lk-row{row-gap:14px!important;column-gap:8px!important}
+main.lk .lk-err:empty{display:none!important}
+@media (max-width:640px){main.lk .lk-row>:is(.lk-x,button[type=submit]):not(#\#){height:48px!important}main.lk .lk-pw input:not(#\#){height:48px!important}main.lk .lk-eye:not(#\#){top:4px!important}}
+@media (max-width:640px){main.lk:not(#\#):not(#\#){padding-left:16px!important;padding-right:16px!important}}
+main.lk:not(#\#){background:rgba(10,10,10,.82)!important}
+main.lk form label[for]:not(#\#):not(#\#){text-transform:uppercase!important;letter-spacing:.04em!important}
+main.lk .lk-note:not(#\#):not(#\#){margin-top:28px!important;padding-top:22.2px!important}
+@media (max-width:640px){main.lk .lk-note:not(#\#):not(#\#){margin-top:20px!important;padding-top:14.6px!important}}
+main.lk .lk-pw input:not(#\#):not(#\#):not(#\#){border:0!important;box-shadow:inset 0 0 0 1.8px rgba(20,20,20,.32)!important}
+main.lk .lk-pw input:hover:not(#\#):not(#\#):not(#\#){box-shadow:inset 0 0 0 1.8px rgba(20,20,20,.5)!important}
+html[data-theme=dark] main.lk .lk-pw input:not(#\#):not(#\#):not(#\#){box-shadow:inset 0 0 0 1.8px rgba(255,255,255,.32)!important}
+html[data-theme=dark] main.lk .lk-pw input:hover:not(#\#):not(#\#):not(#\#){box-shadow:inset 0 0 0 1.8px rgba(255,255,255,.5)!important}
+main.lk .lk-pw input:focus-visible:not(#\#):not(#\#):not(#\#),html[data-theme=dark] main.lk .lk-pw input:focus-visible:not(#\#):not(#\#):not(#\#){box-shadow:inset 0 0 0 1.8px var(--g-ink),0 0 0 3px var(--g-chip)!important}
+/* site gate extras: Remember me (rounded box, ink when ticked) and the publish stamp */
+main.lk .lk-rm{display:flex;align-items:center;gap:10px;margin:16px 0 0 4px;font-size:14px;font-weight:500;color:var(--g-ink);cursor:pointer;width:max-content;text-transform:none!important;letter-spacing:0!important}
+main.lk .lk-rm input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border-radius:6px;background:var(--g-bg);box-shadow:inset 0 0 0 1.8px rgba(20,20,20,.32);display:grid;place-items:center;cursor:pointer;flex:none}
+html[data-theme=dark] main.lk .lk-rm input{box-shadow:inset 0 0 0 1.8px rgba(255,255,255,.32)}
+main.lk .lk-rm input:checked{background:var(--g-ink);box-shadow:none}
+main.lk .lk-rm input:checked::after{content:"";width:10px;height:5px;border:solid var(--g-on);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+main.lk .lk-rm input:focus-visible{outline:2px solid var(--g-ink);outline-offset:2px}
+main.lk .lk-ts{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--g-mute);font-variant-numeric:tabular-nums}
+html:not(.sg-ok) main.lk .lk-in{visibility:hidden}
+/* 10 Dec 2026 (Jerrin): plain page on every device. No dark overlay, no site header or footer: the card sits in the
+   centre on the page colour (white in light theme) with a light 2px stroke, and the version and publish time are in a
+   small footer line at the bottom. */
+html:has(main.lk),body:has(main.lk){overflow:auto!important;height:auto!important}
+body:has(main.lk){margin:0;background:var(--g-bg);display:flex;flex-direction:column;min-height:100svh}
+main.lk:not(#\#):not(#\#){position:static!important;inset:auto!important;z-index:auto!important;flex:1 0 auto;min-height:0!important;background:transparent!important;padding:48px 24px!important}
+main.lk .lk-in:not(#\#):not(#\#){background:var(--g-bg)!important;box-shadow:none!important;border:2px solid rgba(20,20,20,.12)!important}
+html[data-theme=dark] main.lk .lk-in:not(#\#):not(#\#){border-color:rgba(255,255,255,.14)!important}
+@media (max-width:640px){main.lk:not(#\#):not(#\#){padding:24px 16px!important}}
+body:has(main.lk) footer.lk-ft{display:block!important;margin:0;padding:0 16px 24px;text-align:center;font-family:var(--g-f,inherit);font-size:12px;line-height:1.4;color:var(--g-mute);font-variant-numeric:tabular-nums}
