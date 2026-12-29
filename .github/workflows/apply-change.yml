@@ -1,0 +1,49 @@
+# Applies _change/change.sealed (sealed with tools/site.pub.pem, so its text is not readable here) to the sealed site and source inside GitHub, then reseals them and starts "Publish site".
+# This lets a push happen from any device: the private key stays in the SITE_PACK_KEY secret and is never downloaded.
+# It also locks the design system pages with SITE_PASSWORD (checked against the live site unless "passwordChange")
+# and packs every file Wix needs into _deploy/bundle.png + manifest.json; tools/wix-push.js puts them on Wix.
+name: Apply change
+on:
+  push:
+    branches: [main]
+    paths: ["_change/change.sealed"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-change
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install the page checker and the bundle packer
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet cryptography==51.0.1
+      - name: Apply the change, check it, reseal
+        env:
+          SITE_PACK_KEY: ${{ secrets.SITE_PACK_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node tools/apply-change.mjs _change/change.sealed
+      - name: Commit the new sealed files
+        run: |
+          git config user.name "jerrin-v"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          VER=$(node -p "require('./_change/last-result.json').version")
+          MSG=$(node -p "require('./_change/last-result.json').message")
+          git rm -q _change/change.sealed
+          git add -A v9/site.pack v9/source v8 _change/last-result.json _deploy
+          SITE=$(node -p "require('./_change/last-result.json').site")
+          git commit -m "Publish $SITE $VER: $MSG" -m "Applied by the Apply change workflow from a sealed change."
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep $((i*5)); done; exit 1
+      - name: Start Publish site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main

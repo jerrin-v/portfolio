@@ -1,0 +1,76 @@
+# Publishes the password-protected site to GitHub Pages.
+# v9 (the live site) is published at the main address, v8 (the older design, same content) under /v8/; one password opens both.
+# Saves the images (as WebP) and the showreel the site uses into the sealed media backup (v9/media/ and v8/media/, random-ID names), then
+# publishes them encrypted with the page password (sw.js decrypts them in the browser). It
+# runs on every update to main, and from Actions → "Publish site" → Run workflow (use it after changing SITE_PASSWORD).
+# After a successful deploy it records the publish (version, Dubai and UTC time, commit) in README.md.
+# Repository variable SITE_PUBLIC=true publishes without a password (use only if Wix is gone).
+name: Publish site
+on:
+  push:
+    branches: [main]
+    # a change request alone is published by the Apply change workflow once it has been applied
+    paths-ignore: ["_change/**", "_deploy/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install the WebP converter
+        run: npm install --no-save --no-package-lock sharp@0.33.5
+      - name: Build the locked site
+        env:
+          SITE_PACK_KEY: ${{ secrets.SITE_PACK_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SITE_PUBLIC: ${{ vars.SITE_PUBLIC }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: node tools/site-lock.mjs build v9/site.pack _site v8/site.pack
+      - name: Save new media to the sealed backup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A v9/media v8/media
+          if git diff --cached --quiet; then echo "No new media"; else git commit -m "Update sealed media backup"; for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep $((i*5)); done; exit 1; fi
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  log:
+    # After a successful deploy: add this publish to the "Last 3 successful publishes" table in README.md.
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Record this publish in README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          node tools/log-publish.mjs "${{ github.sha }}" "${{ github.run_number }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git add README.md
+          git commit -m "Log publish #${{ github.run_number }} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep $((i*5)); done; exit 1
