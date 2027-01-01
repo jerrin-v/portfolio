@@ -16,21 +16,27 @@ The same password opens both GitHub pages. Content changes are made in both vers
 <!-- publishes:start -->
 | Version | Published (Dubai time) | UTC | Commit | Run |
 |---|---|---|---|---|
-| 9.1.84 + 8.1.58 | Tue, 29 Dec 2026, 1:29:30 PM (Dubai) | 2026-12-29 09:29:30 UTC | [1919ecc](https://github.com/jerrin-v/portfolio/commit/1919ecceecb7555e79a8811fd4748de7d5f1c0ed) | [#83](https://github.com/jerrin-v/portfolio/actions/runs/52491237256) |
-| 9.1.84 + 8.1.57 | Tue, 29 Dec 2026, 1:26:32 PM (Dubai) | 2026-12-29 09:26:32 UTC | [bfdb935](https://github.com/jerrin-v/portfolio/commit/bfdb9359f4ec616dc281890de4cd5786f5384672) | [#82](https://github.com/jerrin-v/portfolio/actions/runs/52490789611) |
-| 9.1.83 + 8.1.57 | Tue, 29 Dec 2026, 9:48:27 AM (Dubai) | 2026-12-29 05:48:27 UTC | [6ba7a82](https://github.com/jerrin-v/portfolio/commit/6ba7a82f2eab48445ea7d998dac20542395df779) | [#81](https://github.com/jerrin-v/portfolio/actions/runs/52459099099) |
+| 9.1.93 + 8.1.63 | Fri, 1 Jan 2027, 4:00:03 PM (Dubai) | 2027-01-01 12:00:03 UTC | [475346e](https://github.com/jerrin-v/portfolio/commit/475346ea2dd39a36371f729fe925eccaa0ea328b) | [#97](https://github.com/jerrin-v/portfolio/actions/runs/53135241132) |
+| 9.1.93 + 8.1.62 | Fri, 1 Jan 2027, 3:57:12 PM (Dubai) | 2027-01-01 11:57:12 UTC | [b9fd8fe](https://github.com/jerrin-v/portfolio/commit/b9fd8fee689f95fdb8e6cf0e7011620a9babd333) | [#96](https://github.com/jerrin-v/portfolio/actions/runs/53134969577) |
+| 9.1.92 + 8.1.62 | Fri, 1 Jan 2027, 12:59:27 PM (Dubai) | 2027-01-01 08:59:27 UTC | [bf81f8f](https://github.com/jerrin-v/portfolio/commit/bf81f8f3ed5d0882aef1810e3d3a4ca589656714) | [#95](https://github.com/jerrin-v/portfolio/actions/runs/53116215802) |
 <!-- publishes:end -->
 
 Updated automatically after every successful publish.
 
+## Font change
+
+- **9.1.84 is the last v9 version with the Barlow font.** To see or bring back the Barlow design, use 9.1.84. **It stays in this repository until Jerrin says it can go**, also when it is older than the last 3.
+- **From 9.1.85 (30 Dec 2026)** v9 uses Jerrin's own font family, Faculty Glyphic X, on every page. It is based on Faculty Glyphic; the licence is in `fonts/OFL.txt` on the site.
+- The design system examples keep their own fonts. v8 did not change and still uses Barlow.
+
 ## Going back to an earlier version
 
-**The latest 3 versions of each design** are in this repository's history: every publish commit holds the full sealed site
+**The latest 3 versions of each design, and v9 9.1.84,** are in this repository's history: every publish commit holds the full sealed site
 (`v9/site.pack`, `v8/site.pack`) and source. To go back, ask Claude, with the word "push", to *"put <version> back on Wix and GitHub"*.
 It is done as a new version (the number moves forward) whose files are checked byte for byte against the old one
 before they go live.
 
-**Older versions** are not here any more. The full history up to 9.1.81 / 8.1.55 (every commit, sealed as it was here) and the
+**Older versions** are not here any more. The full history up to 9.1.83 / 8.1.55 (every commit, sealed as it was here) and the
 versions before 9.1.27, 8.1.37 included, are kept offline by Jerrin. 8.1.37 is also still on both Wix sites as the `/v8/` folder.
 Putting one back means bringing those files first; ask Claude.
 

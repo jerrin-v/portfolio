@@ -325,7 +325,8 @@ function prepPage(html) {
     .replace(/<div id="contact-form"[\s\S]*?<\/noscript>\s*<\/div>/, "");
 }
 // GitHub copy keeps one video (the 1080p showreel) and only WebP images.
-const canon = (u) => u.replace(/(video\.wixstatic\.com\/video\/[^/]+\/)(?:360p|480p|720p)\//, "$11080p/");
+const canon = (u) => u.replace(/(video\.wixstatic\.com\/video\/[^/]+\/)(?:360p|480p|720p)\//, "$11080p/")
+  .replace(/,enc_avif\//, "/"); // the smaller live format uses the same backed-up picture
 const isVideo = (u) => /video\.wixstatic\.com\//.test(u);
 const isWebp = (b) => b.length > 12 && b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP";
 let sharpLib = null;
