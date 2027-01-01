@@ -16,9 +16,9 @@ The same password opens both GitHub pages. Content changes are made in both vers
 <!-- publishes:start -->
 | Version | Published (Dubai time) | UTC | Commit | Run |
 |---|---|---|---|---|
-| 9.1.95 + 8.1.65 | Fri, 1 Jan 2027, 6:25:11 PM (Dubai) | 2027-01-01 14:25:11 UTC | [3c94d17](https://github.com/jerrin-v/portfolio/commit/3c94d17a689ab51ebd357a8cf07851d8e12759c3) | [#101](https://github.com/jerrin-v/portfolio/actions/runs/53151342826) |
-| 9.1.95 + 8.1.64 | Fri, 1 Jan 2027, 6:04:57 PM (Dubai) | 2027-01-01 14:04:57 UTC | [37adf7e](https://github.com/jerrin-v/portfolio/commit/37adf7e60e2abedf829c665ac70481d576ff017b) | [#100](https://github.com/jerrin-v/portfolio/actions/runs/53149022917) |
-| 9.1.95 + 8.1.63 | Fri, 1 Jan 2027, 6:02:14 PM (Dubai) | 2027-01-01 14:02:14 UTC | [4b309d9](https://github.com/jerrin-v/portfolio/commit/4b309d905a13a4accd460844c38db959b21c332a) | [#99](https://github.com/jerrin-v/portfolio/actions/runs/53148702215) |
+| 9.1.95 + 8.1.65 | Fri, 1 Jan 2027, 6:25:11 PM (Dubai) | 2027-01-01 14:25:11 UTC | [47fd376](https://github.com/jerrin-v/portfolio/commit/47fd3762edf543f5dcc719c1e95e78efaad178b9) | [#101](https://github.com/jerrin-v/portfolio/actions/runs/53151342826) |
+| 9.1.95 + 8.1.64 | Fri, 1 Jan 2027, 6:04:57 PM (Dubai) | 2027-01-01 14:04:57 UTC | [f31b634](https://github.com/jerrin-v/portfolio/commit/f31b63441eaa1dd4893428c645d203a23292f892) | [#100](https://github.com/jerrin-v/portfolio/actions/runs/53149022917) |
+| 9.1.95 + 8.1.63 | Fri, 1 Jan 2027, 6:02:14 PM (Dubai) | 2027-01-01 14:02:14 UTC | [17fc8b4](https://github.com/jerrin-v/portfolio/commit/17fc8b413630b0485a97239172a0b1a582344d86) | [#99](https://github.com/jerrin-v/portfolio/actions/runs/53148702215) |
 <!-- publishes:end -->
 
 Updated automatically after every successful publish.
@@ -36,8 +36,8 @@ Updated automatically after every successful publish.
 It is done as a new version (the number moves forward) whose files are checked byte for byte against the old one
 before they go live.
 
-**Older versions** are not here any more. The full history up to 9.1.83 / 8.1.55 (every commit, sealed as it was here) and the
-versions before 9.1.27, 8.1.37 included, are kept offline by Jerrin. 8.1.37 is also still on both Wix sites as the `/v8/` folder.
+**Older versions** are not here any more. The full history up to 9.1.83 / 8.1.55, the versions 9.1.85 to 9.1.92 and
+8.1.56, 8.1.57 and 8.1.59 to 8.1.62 (every commit, sealed as it was here) and the versions before 9.1.27, 8.1.37 included, are kept offline by Jerrin. 8.1.37 is also still on both Wix sites as the `/v8/` folder.
 Putting one back means bringing those files first; ask Claude.
 
 ## Full backup — works without Wix
