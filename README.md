@@ -16,9 +16,9 @@ The same password opens both GitHub pages. Content changes are made in both vers
 <!-- publishes:start -->
 | Version | Published (Dubai time) | UTC | Commit | Run |
 |---|---|---|---|---|
+| 9.1.96 + 8.1.66 | Fri, 1 Jan 2027, 8:27:25 PM (Dubai) | 2027-01-01 16:27:25 UTC | [c584ae4](https://github.com/jerrin-v/portfolio/commit/c584ae43897a48d4ae253753cc22c90e116e9d63) | [#103](https://github.com/jerrin-v/portfolio/actions/runs/53165749289) |
 | 9.1.96 + 8.1.65 | Fri, 1 Jan 2027, 8:24:06 PM (Dubai) | 2027-01-01 16:24:06 UTC | [1977e09](https://github.com/jerrin-v/portfolio/commit/1977e09adb91efb2c00d4b16a105e6a00ff08272) | [#102](https://github.com/jerrin-v/portfolio/actions/runs/53165333892) |
 | 9.1.95 + 8.1.65 | Fri, 1 Jan 2027, 6:25:11 PM (Dubai) | 2027-01-01 14:25:11 UTC | [47fd376](https://github.com/jerrin-v/portfolio/commit/47fd3762edf543f5dcc719c1e95e78efaad178b9) | [#101](https://github.com/jerrin-v/portfolio/actions/runs/53151342826) |
-| 9.1.95 + 8.1.64 | Fri, 1 Jan 2027, 6:04:57 PM (Dubai) | 2027-01-01 14:04:57 UTC | [f31b634](https://github.com/jerrin-v/portfolio/commit/f31b63441eaa1dd4893428c645d203a23292f892) | [#100](https://github.com/jerrin-v/portfolio/actions/runs/53149022917) |
 <!-- publishes:end -->
 
 Updated automatically after every successful publish.
